@@ -93,7 +93,7 @@ by the `--strict-dml12` flag:
 The following incompatible changes are *not* caught
 by `--strict-dml12`, and must be adjusted manually:
 
-* The [API for initialization and reset](Standard-Templates#templates-for-reset)
+* The [API for initialization and reset](5.-Standard-Templates#templates-for-reset)
   has been rewritten. The most important differences:
   * When the device is initialized, all registers are reset to the
     new `init_val` parameter, defaulting to zero. In 1.2,
