@@ -35,6 +35,7 @@ With `[...]` as a syntax for list literals, it would make sense to permit the sa
 ## Tuple types, literals and initializers
 * The *tuple literal* `(1, 2)` is a value of type `(int64, int64)`, which is a *tuple type*.
 * An initializer can have the form `(initializer1, initializer2)`, which is a *tuple initializer*. This requires that we either have a single target of matching tuple type, or a tuple of targets matching `initializer1` and `initializer2`.
+* Tuple values are structurally typed.
 
 ## Tuple deconstruction
 
