@@ -3,7 +3,6 @@
   SPDX-License-Identifier: MPL-2.0
 -->
 
-# DML 1.4 Reference Manual
 This is the reference manual of DML 1.4, as of Simics 6.0.114, converted to GitHub markdown.
 ## [1. Introduction](1.-Introduction)
 ## [2. The DML compiler](2.-The-DML-compiler)
