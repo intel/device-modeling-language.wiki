@@ -13,6 +13,10 @@ We already have that assignment source is an initializer, so this would practica
 
 Perhaps we can permit the syntax `param list = {1, 2, 3};` for typed parameters.
 
+## Cast operand as initializer
+
+`cast({.x=3, .y=5}, some_struct_t)`
+
 ## Common type
 The type of the expression `a?b:c` is the *common type* of `b` and `c`. C has an extremely complex definition of this, today DML has a simpler but somewhat vague definition. We want to make this defintion clearer; in particular we need a definition that guarantees that "common type" is an associative binary operator on types ("common type" would be a partial function, whose value would behave as the LUB of a semilattice). The idea is that this allows us to infer a base type from a list literal, e.g. given `uint64 x`, `int64 y`, the common type of `1`, `x`, `y` is `uint64`, so the list literal `[1,x,y]` would evaluate to a list of `uint64`.
 
@@ -20,9 +24,13 @@ The type of the expression `a?b:c` is the *common type* of `b` and `c`. C has an
 We want to change the syntax of compile-time heterogeneous lists, from today's `[x,y,z]` into either `#[x,y,z]` or `#(x,y,z)`. Hopefully it can eventually be deprecated. We hope that homogeneous compile-time lists can be converted to run-time list literals.
 
 ## List literals
-New proposed syntax `[x,y,z]` for list literals. Unlike today's `[x,y,z]`, the expression would evaluate to a value. The value would have an intrinsic type, probably defined as an array of N non-const elements. The type is visible if indexing the literal directly, which also is an important use case: `register r[i<4] @ [1, 2, 3, 5][i]`. (Technically, the type is also visible if assigned to a `void *`, although that would be bad practice).
+New proposed syntax `[x,y,z]` for list literals. This is an expression. Unlike today's `[x,y,z]`, the expression would evaluate to a value. The value would have an intrinsic type, probably defined as an array of N non-const elements. The type is visible if indexing the literal directly, which also is an important use case: `register r[i<4] @ [1, 2, 3, 5][i]`. (Technically, the type is also visible if assigned to a `void *`, although that would be bad practice).
 
 An open question is if list literals should have the special property that they allow implicit conversion to arrays of different but similar types, e.g. `int64[4]` to `uint8[4]`. Probably possible, but the value is unclear since it's mostly useful in contexts where we want to allow initializer.
+
+## List initializers
+
+With `[...]` as a syntax for list literals, it would make sense to permit the same syntax also for array initializers. We can eventually deprecate the `{...}` syntax for array initializers.
 
 ## Tuple types, literals and initializers
 * The *tuple literal* `(1, 2)` is a value of type `(int64, int64)`, which is a *tuple type*.
@@ -32,14 +40,14 @@ An open question is if list literals should have the special property that they 
 
 The syntaxes `local (int a, int b) = some_tuple;` and `(a, b, c) = some_tuple;` are both permitted to deconstruct tuple values. The latter syntax does not permit assignment chains. `some_tuple` may either be an expression of tuple type, or a tuple initializer.
 
-## Dictionary literals
+## Dictionary literals and initializers
 
 `[1: 2, 3: 4]` or `["foo": 5, "bar": 6]`.
 
+The key type is possibly restricted to strings and uint64. The dictionary's value type is the common type of the types of values.
+
 ## Empty list literal
 
-`[]` is a special value that can be implicitly converted to either any list type or any dictionary type.
+`[]` as an initializer works fine both for arrays and dictionaries.
 
-## Updated initializer syntax
-
-With `[]` as a syntax for list literals, it would make sense to use it also for array initializers.
+`[]` as an expression is a special value that supports the operations of dictionaries and lists, and produces the same result as an empty dictionary or list would produce.
