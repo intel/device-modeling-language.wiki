@@ -62,3 +62,33 @@ The key type is possibly restricted to strings and uint64. The dictionary's valu
 `[]` as an initializer works fine both for arrays and dictionaries.
 
 `[]` as an expression is a special value that supports the operations of dictionaries and lists, and produces the same result as an empty dictionary or list would produce.
+
+## Grammar
+
+The overloaded nature of `[]`/`()` as syntax for literals, initializers, and -- in the case of `()` -- deconstruction patterns requires the grammar to be tailored accordingly. The following are pseudorules demonstrating how the grammar can be written to accommodate this.
+
+```
+// All normal expressions
+expression_except_collection_literal <- ...
+
+expression_except_tuple_literal <- expression_except_collection_literal | list_literal | dict_literal
+
+expression <- expression_except_tuple_literal | tuple_literal
+
+// Rules for assignment chains
+assign_chain <- expression_except_tuple_literal assign_chain
+assign_chain <- expression_except_tuple_literal EQUALS initializer
+
+// Assignment not using tuple deconstruction
+assign_stmt <- assign_chain
+
+// Assignment using tuple deconstruction
+assign_stmt <- tuple_literal EQUALS initializer
+
+// scalar initializer
+initializer <- expression_except_collection_literal
+
+// other forms of initializers
+initializer <- tuple_initializer | list_initializer | dict_initializer | struct_initializer
+```
+
