@@ -2,11 +2,6 @@ We want to permit `group g { port p; }`; here's some design sketches for how to 
 
 We have some different options, which I have parameterized by how you expect the `port` prefix to appear in the port object name.
 
-Some things differ between designs:
-* There is a prefix parameter, that allows you to remove or change the `port.` prefix in the generated name. This can have different defaults and doesn't necessary exist in group objects.
-* 
-
-
 ## dev.port.g.p
 
 The idea is that all ports appear under the `dev.port` namespace, so the `g` prefix appears after that.
@@ -25,7 +20,7 @@ group g {
 
 ## dev.g.p
 
-The idea here is that the `port` prefix only appears directly under dev, as a common special case for top-level `port` objects. For others, you generally create group indirections to control the namespace.
+The idea here is that the `port` prefix only appears directly under dev, as a common special case for top-level `port` objects. No prefix is added for any other objects; you generally create group indirections to control the namespace.
 
 A single param portname_prefix is available, in `port`, `bank` and `group` objects (not strictly necessary in groups). Its primary purpose is to suppress `port.` on top level, and defaults to `parent.objkind == "device" #? "port." #: ""` in ports, the same with s/port/bank/ in banks, and `""` in groups.
 
