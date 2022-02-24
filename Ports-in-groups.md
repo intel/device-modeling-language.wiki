@@ -37,4 +37,4 @@ then the bank's name is `dev.x.g.y.b` and the port's name is `dev.x.g.y.b.z.p`.
 
 ## dev.g.port.p
 
-The idea here is that "all ports are prefixed with 'port.' by default". I.e., the `portname` param works as in the previous design, but the default value is `"port." + name` in ports, `"bank." + name` in banks, and `name` in groups. This is a simple rule that arguably is a natural generalization of current behaviour, but it's probably seldom what you want so it will be common to override the param with `""`.
+The idea here is that "all ports are prefixed with 'port.' by default". I.e., the `portname` param works as in the previous design, but the default value is `"port." + name` in ports, `"bank." + name` in banks, and `name` in groups. This is a simple rule that arguably is a natural generalization of current behaviour, but it's probably seldom what you want so it will be common to override the param with `name`.
