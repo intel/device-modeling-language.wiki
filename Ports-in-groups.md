@@ -22,15 +22,15 @@ group g {
 
 The idea here is that the `port` prefix only appears directly under dev, as a common special case for top-level `port` objects. No prefix is added for any other objects; you generally create group indirections to control the namespace.
 
-A single param portname_prefix is available, in `port`, `bank` and `group` objects (not strictly necessary in groups). Its primary purpose is to suppress `port.` on top level, and defaults to `parent.objkind == "device" #? "port." #: ""` in ports, the same with s/port/bank/ in banks, and `""` in groups.
+A single param `portname` is available, in `port`, `bank` and `group` objects (not strictly necessary in groups). Its primary purpose is to suppress `port.` on top level, and defaults to `parent.objkind == "device" #? "port." + name #: name` in ports, the same with s/port/bank/ in banks, and `name` in groups.
 
 ```
 group g {
-  param portname_prefix = "x.";
+  param portname = "x.g";
   bank b {
-    param portname_prefix = "y.";
+    param portname = "y.b";
     port p {
-      param portname_prefix = "z.";
+      param portname = "z.p";
 }}}
 ```
 then the bank's name is `dev.x.g.y.b` and the port's name is `dev.x.g.y.b.z.p`.
