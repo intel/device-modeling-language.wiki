@@ -6,14 +6,14 @@ We have some different options, which I have parameterized by how you expect the
 
 The idea is that all ports appear under the `dev.port` namespace, so the `g` prefix appears after that.
 
-A sibling bank `b` would appear as a second cousin, in `dev.bank.g.b`. For this reason, we need two params to define prefix, `param port_portname_prefix` and `bank_portname_prefix`, defaulting to `parent.objkind == "device" #? "port." : ""` (s/port/bank/ for bank_portname_prefix). Both params are available on groups, banks and ports, and the full name of a port is the sum of obj.port_portname_prefix + obj.name for all objects in the hierarchy, so in:
+A sibling bank `b` would appear as a second cousin, in `dev.bank.g.b`. For this reason, we need two params to define prefix, `param port_portname` and `bank_portname`, defaulting to `parent.objkind == "device" #? "port." + name : name` (s/port/bank/ for `bank_portname`). Both params are available on groups, banks and ports, and the full name of a port is the sum of obj.port_portname for all objects in the hierarchy, so in:
 ```
 group g {
-  port_portname_prefix = "x.";
+  port_portname = "x.g";
   bank b {
-    param port_portname_prefix = "y.";
+    param port_portname = "y.b";
     port p {
-      param port_portname_prefix = "z.";
+      param port_portname = "z.p";
 }}}
 ```
 ... you will get `dev.x.g.y.b.z.p` and `dev.bank.g.b`.
