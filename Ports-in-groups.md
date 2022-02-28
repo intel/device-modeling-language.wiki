@@ -59,4 +59,4 @@ The above designs are essentially heuristics to guess whether a port object repr
 
 With this kind of object, `dev.g.port.p.port.q` is the clear winner of the above alternatives: `port.p.port.q` may look strange, but that's because you probably wanted to write something like `group g { subdevice p { port q`.
 
-Adding a new object type is a rather big change; this hasn't happened since around 2007. So, as a first step, I propose to add a template `template subdevice_port is port` that, when instantiated, suppresses the `.port` portion of the portname. Once this is proven useful by real use, we can add a `subdevice` object type.
+Adding a new object type is a rather big change; this hasn't happened since around 2007. So, as a first step, I propose to add a template `template subdevice_port is port` that, when instantiated, suppresses the `.port` portion of the portname. Once this is proven commonly useful in real code, we can add a `subdevice` object type.
