@@ -1,5 +1,5 @@
 <!--
-  © 2021 Intel Corporation
+  © 2021-2022 Intel Corporation
   SPDX-License-Identifier: MPL-2.0
 -->
 <dl>
@@ -276,6 +276,15 @@
 <dt><i>initializer_list</i> &rarr;</dt>
 <dd>
  <i> initializer </i> <br/><b>|</b> <i> initializer_list </i> "<b>,</b>" <i> initializer </i> </dd>
+<dt><i>initializer</i> &rarr;</dt>
+<dd>
+ "<b>{</b>" <i> designated_struct_initializer_list </i> "<b>}</b>" <br/><b>|</b> "<b>{</b>" <i> designated_struct_initializer_list </i> "<b>,</b>" "<b>}</b>" </dd>
+<dt><i>designated_struct_initializer</i> &rarr;</dt>
+<dd>
+ "<b>.</b>" <i> ident </i> "<b>=</b>" <i> initializer </i> </dd>
+<dt><i>designated_struct_initializer_list</i> &rarr;</dt>
+<dd>
+ <i> designated_struct_initializer </i> <br/><b>|</b> <i> designated_struct_initializer_list </i> "<b>,</b>" <i> designated_struct_initializer </i> </dd>
 <dt><i>statement</i> &rarr;</dt>
 <dd>
  <i> statement_except_hashif </i> </dd>

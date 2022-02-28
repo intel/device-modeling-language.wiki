@@ -1,5 +1,5 @@
 <!--
-  © 2021 Intel Corporation
+  © 2021-2022 Intel Corporation
   SPDX-License-Identifier: MPL-2.0
 -->
 A number of changes are not taken care of by the conversion script.

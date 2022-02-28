@@ -1,5 +1,5 @@
 <!--
-  © 2021 Intel Corporation
+  © 2021-2022 Intel Corporation
   SPDX-License-Identifier: MPL-2.0
 -->
 The following sections list the warnings and error messages from
@@ -36,7 +36,7 @@ first and subsequent levels are the same.
 </dd>
   <dt><b>
 
-Comparing negative constant to signed integer has a constant result [WNEGCONSTCOMP]</b></dt>
+Comparing negative constant to unsigned integer has a constant result [WNEGCONSTCOMP]</b></dt>
   <dd>
 
 DML uses a special method when comparing an unsigned and signed integer,
@@ -52,6 +52,15 @@ A precompiled DML file has an old time-stamp. This may happen if a
 user accidentally edits a DML file from the standard library. A
 safe way to suppress the warning is to remove the outdated
 `.dmlast` file.
+</dd>
+  <dt><b>
+
+The assignment source is a constant value which does not fit the assign target of type '...', and will thus be truncated [WASTRUNC]</b></dt>
+  <dd>
+
+The source of an assignment is a constant value that can't fit in the
+type of the target, and is thus truncated. This warning can be silenced by
+explicitly casting the expression to the target type.
 </dd>
   <dt><b>
 
@@ -452,14 +461,6 @@ bitslice with big-endian bit order and uncertain bit width [EBSBE]</b></dt>
 
 A big-endian bit slice can only be done on an expression whose type
 is explicitly defined, such as a local variable or a register field.
-</dd>
-  <dt><b>
-
-break is not possible here [EBREAKU]</b></dt>
-  <dd>
-
-A `break` statement cannot be used in a `foreach`
-or `select` statement.
 </dd>
   <dt><b>
 
@@ -1134,6 +1135,14 @@ The right-hand side of the given / or % operator is always zero.
 </dd>
   <dt><b>
 
+saved variable declared with (partially) const-qualified type ... [ESAVEDCONST]</b></dt>
+  <dd>
+
+Declaring a saved variable with a type that is (partially) const-qualified
+is not allowed, as they can be modified due to checkpoint restoration.
+</dd>
+  <dt><b>
+
 shift with negative shift count: '... [ESHNEG]</b></dt>
   <dd>
 
@@ -1291,6 +1300,14 @@ value of parameter ... is not yet initialized [EUNINITIALIZED]</b></dt>
 Some parameters that are automatically supplied by DML
 cannot be accessed in early stages of compilation, such as in object-level
 if statements.
+</dd>
+  <dt><b>
+
+variable length array declared with (partially) const-qualified type [EVLACONST]</b></dt>
+  <dd>
+
+Variable length arrays may not be declared const-qualified or with a base
+type that is (partially) const-qualified.
 </dd>
   <dt><b>
 
