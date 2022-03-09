@@ -62,7 +62,7 @@
  <b>method</b> <i> objident </i> <i> method_params_typed </i> <i> maybe_default </i> <i> compound_statement </i> <br/><b>|</b> <b>inline</b> <b>method</b> <i> objident </i> <i> method_params_maybe_untyped </i> <i> maybe_default </i> <i> compound_statement </i> </dd>
 <dt><i>arraydef</i> &rarr;</dt>
 <dd>
- <i> ident </i> "<b>&lt;</b>" <i> expression </i> </dd>
+ <i> ident </i> "<b>&lt;</b>" <i> expression </i> <br/><b>|</b> <i> ident </i> "<b>&lt;</b>" <i>"..."</i> </dd>
 <dt><i>template_stmts</i> &rarr;</dt>
 <dd>
  &lt;empty&gt; <br/><b>|</b> <i> template_stmts </i> <i> template_stmt </i> </dd>

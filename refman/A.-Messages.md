@@ -1175,6 +1175,14 @@ The code is malformed.
 </dd>
   <dt><b>
 
+the size of dimension <i>N</i> (with index variable '...') is never defined [EAUNKDIMSIZE]</b></dt>
+  <dd>
+
+The size of an array dimension of an object array must be defined at least
+once across all declarations of that object array.
+</dd>
+  <dt><b>
+
 this object is not allowed here [ENALLOW]</b></dt>
   <dd>
 
