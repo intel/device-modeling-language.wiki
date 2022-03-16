@@ -27,6 +27,8 @@ The `get` and `set` methods rely on the highly Simics specific type `attr_value_
 
 The definitions of interfaces is highly simulator specific, so interconnects need separate definitions for different simulators. An agnostic device model will need to wrap `implement` objects in simulator-dependent `#if`s. Normally, the implementation of an interface method should be a shim layer that calls to a functional implementation on port level that can be shared across simulators. Likewise, `interface` objects will likely be conditional, and the parent `connect` object will provide a shim layer of simulator-agnostic methods that forwards calls depending on simulator back-end.
 
+When compiling for Simics, it is permitted to have `implement` objects directly in a `device` or `subdevice` objects. We can allow other simulator back-ends to forbid this.
+
 ### Banks
 
 In Simics, banks implement the `io_memory` or `transaction` interface, and have a bank-level method `io_memory_access` or `transaction_access`. Another simulator will have a different interface, and a different method as entry point. Agnostic models that override this entry point will need to surround the override with a simulator-dependent `#if`.
