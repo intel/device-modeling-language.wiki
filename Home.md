@@ -8,3 +8,4 @@ This wiki contains:
 * Design discussions and roadmaps, outlining the future directions of the language:
   - [Ports in groups](Ports-in-groups)
   - Roadmap for [literals and initializers](Roadmap-for-literals-and-initializers)
+  - Braindump on moving toward [generating models for other simulators than Simics](Supporting-non-Simics-simulators)
