@@ -26,7 +26,7 @@ Using `alloca` to codegen the allocation for compound literals as a cheap means 
 
 One option is to control the lifespan of compound literals using `malloc`/`free` when needed, but this is expensive, and correct insertion of `free` calls probably requires some new compiler mechanics.
 
-Another option is to initially forbid uses of compound literals that require a lifespan, such as taking the address of a compound literal. I.e., reduce compound literals to be rvalues. This restriction can be lifted if we move to an LLVM based back-end.
+Another option is to initially forbid uses of compound literals that require a lifespan, such as taking the address of a compound literal. Perhaps sufficient to reduce compound literals to rvalues, and forbid `TArray` as compound literal. This restriction can be lifted with improved compiler infrastructure (maybe if we go for a LLVM back-end).
 
 ## Throwing method calls
 With the addition of tuples as run-time values, the only thing that would prevent arbitrary method calls from being used as expressions would be throwing methods. This could be resolved through statement expressions or through support of expressions corresponding to multiple C statements.
@@ -43,6 +43,8 @@ New proposed syntax `[x,y,z]` for list literals. This is an expression. Unlike t
 An open question is if list literals should have the special property that they allow implicit conversion to arrays of different but similar types, e.g. `int64[4]` to `uint8[4]`. Probably possible, but the value is unclear since it's mostly useful in contexts where we want to allow initializers -- and in those contexts `[...]` would be list initializer syntax and the element type is unambiguous.
 
 List literals are *constant* if all values are constant. Indexing a constant list literal with a constant evaluates to a constant value.
+
+The lifespan of a list literal is problematic in the same way as [compound literals](#compound-literals). We can possibly say that the types of list literals (TList) and array compound literals (TArray) are different, where the latter is a subtype of the former, with the difference that TList is incompatible with TPtr, and also say that list literals are not lvalues.
 
 ### Migration considerations
 
