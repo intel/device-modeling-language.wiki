@@ -33,7 +33,7 @@ With the addition of tuples as run-time values, the only thing that would preven
 The type of the expression `a ? b : c` is the *common type* of `b` and `c`. C has an extremely complex definition of this, today DML has a simpler but somewhat vague definition. We want to make this definition clearer; in particular we need a definition that guarantees that "common type" is an associative binary operator on types ("common type" would be a partial function, whose value would behave as the LUB of a semilattice). The idea is that this allows us to infer a base type from a list literal, e.g. given `uint64 x`, `int64 y`, the common type of `1`, `x`, `y` is `uint64`, so the list literal `[1,x,y]` would evaluate to a list of `uint64`.
 
 ## Compile-time lists
-We want to change the syntax of compile-time heterogeneous lists, from today's `[x,y,z]` into either `#[x,y,z]` or `#(x,y,z)`. Hopefully it can eventually be deprecated. We hope that homogeneous compile-time lists can be converted to run-time list literals.
+We want to change the syntax of compile-time heterogeneous lists, from today's `[x,y,z]` into `#[x,y,z]`. Hopefully it can eventually be deprecated. We hope that homogeneous compile-time lists can be converted to run-time list literals.
 
 ## List literals
 New proposed syntax `[x,y,z]` for list literals. This is an expression. Unlike today's `[x,y,z]`, the expression would evaluate to a value. The value would have an intrinsic type, probably defined as an array of N non-const elements. The type is visible if indexing the literal directly, which also is an important use case: `register r[i<4] @ [1, 2, 3, 5][i]`. (Technically, the type is also visible if assigned to a `void *`, although that would be bad practice).
@@ -41,6 +41,12 @@ New proposed syntax `[x,y,z]` for list literals. This is an expression. Unlike t
 An open question is if list literals should have the special property that they allow implicit conversion to arrays of different but similar types, e.g. `int64[4]` to `uint8[4]`. Probably possible, but the value is unclear since it's mostly useful in contexts where we want to allow initializers -- and in those contexts `[...]` would be list initializer syntax and the element type is unambiguous.
 
 List literals are *constant* if all values are constant. Indexing a constant list literal with a constant evaluates to a constant value.
+
+### Migration considerations
+
+Changing `[]` to literals would be problematic for compatibility: Today there is code with heterogeneous lists or lists of non-values; this is not valid for a list literal.
+
+Initially we can fill this gap with irregular semantics, e.g. `[a,b]` is evaluated to a list literal if `a` and `b` are values that have a common type, and is re-interpreted as `#[a,b]` otherwise. We can slowly deprecate the latter case.
 
 ## List initializers
 
