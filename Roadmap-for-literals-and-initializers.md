@@ -24,6 +24,8 @@ The probable best solution to this is to add support for 1. expressions correspo
 
 Using `alloca` to codegen the allocation for compound literals as a cheap means of side-stepping this problem is not an option as that would blow the stack if e.g. a compound literal is used within a loop.
 
+One option is to control the lifespan of compound literals using `malloc`/`free` when needed, but this is expensive, and correct insertion of `free` calls probably requires some new compiler mechanics.
+
 ## Throwing method calls
 With the addition of tuples as run-time values, the only thing that would prevent arbitrary method calls from being used as expressions would be throwing methods. This could be resolved through statement expressions or through support of expressions corresponding to multiple C statements.
 
