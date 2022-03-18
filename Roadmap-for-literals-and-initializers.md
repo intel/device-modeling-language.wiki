@@ -38,6 +38,8 @@ New proposed syntax `[x,y,z]` for list literals. This is an expression. Unlike t
 
 An open question is if list literals should have the special property that they allow implicit conversion to arrays of different but similar types, e.g. `int64[4]` to `uint8[4]`. Probably possible, but the value is unclear since it's mostly useful in contexts where we want to allow initializers -- and in those contexts `[...]` would be list initializer syntax and the element type is unambiguous.
 
+List literals are *constant* if all values are constant. Indexing a constant list literal with a constant evaluates to a constant value.
+
 ## List initializers
 
 With `[...]` as a syntax for list literals, it would make sense to permit the same syntax also for array initializers. We can eventually deprecate the `{...}` syntax for array initializers. List initializers could also be used for other list-like types, like the planned vector types.
