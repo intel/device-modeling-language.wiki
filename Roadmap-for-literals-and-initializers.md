@@ -26,6 +26,8 @@ Using `alloca` to codegen the allocation for compound literals as a cheap means 
 
 One option is to control the lifespan of compound literals using `malloc`/`free` when needed, but this is expensive, and correct insertion of `free` calls probably requires some new compiler mechanics.
 
+Another option is to initially forbid uses of compound literals that require a lifespan, such as taking the address of a compound literal. I.e., reduce compound literals to be rvalues. This restriction can be lifted if we move to an LLVM based back-end.
+
 ## Throwing method calls
 With the addition of tuples as run-time values, the only thing that would prevent arbitrary method calls from being used as expressions would be throwing methods. This could be resolved through statement expressions or through support of expressions corresponding to multiple C statements.
 
