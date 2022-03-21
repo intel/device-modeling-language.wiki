@@ -40,10 +40,10 @@ It would make sense to permit the `[...]` syntax also for array initializers. We
 
 ## List literals
 
-Another possibility is to change the syntax of compile-time heterogeneous lists, from today's `[x,y,z]` into `#[x,y,z]`, and use the syntax `[x,y,z]` as a shorthand for `cast([x,y,z], <common type of x, y and z>)`.
+The list expression syntax `[x,y,z]` is similar to `#?` in that its subexpressions can be discarded early in compile-time. One can argue that we would improve readability if we change syntax to `#[x,y,x]`, to emphasize this compile-time property. This would allow the syntax `[x,y,z]` as a shorthand for `cast([x,y,z], <common type of x, y and z>)`.
 
 ### List literals
-New proposed syntax `[x,y,z]` for list literals. This is an expression, which allows indexing; `[x,y,z][i]` is allowed even for non-constant `i`. The most important use case is `register r[i<4] @ [1, 2, 3, 5][i]`. The type of `[x,y,z][i]` would be the common type of x, y and z, which has funny effect in some corners (`[1, 2, 3.0][1]` evaluates to 2.0, and `[-1, x][0] < 0` evaluates to `false` iff typeof(x) is `uint64`). A list literal will not be a value by itself; it's only accessible through direct indexing or as the iterable of a `foreach`/`select` statement.
+New proposed syntax `[x,y,z]` for list literals. This is an expression, that allows indexing; `[x,y,z][i]` is allowed even for non-constant `i`. The most important use case is `register r[i<4] @ [1, 2, 3, 5][i]`. The type of `[x,y,z][i]` would be the common type of x, y and z, which has funny effect in some corners (`[1, 2, 3.0][1]` evaluates to 2.0, and `[-1, x][0] < 0` evaluates to `false` iff typeof(x) is `uint64`). A list literal will not be a value by itself; it's only accessible through direct indexing or as the iterable of a `foreach`/`select` statement.
 
 A list literal is *constant* if all values are constant. Indexing a constant list literal with a constant evaluates to a constant value.
 
@@ -55,9 +55,12 @@ Changing `[]` to `#[]` would be problematic for compatibility: Today there is `[
 
 Initially we can fill this gap with irregular semantics, e.g. `[a,b]` is evaluated to a list literal if `a` and `b` are values that have a common type, and is re-interpreted as `#[a,b]` otherwise. We can slowly deprecate the latter case. We can permit compile-time lists with non-constant values only with `#[]` syntax.
 
+
 ## Non-constant elements in list expressions
 
 We should add support for non-constant elements, such as `[1,2,x]`. If we split the syntax into list literals `[]` and compile-time lists `#[]`, then non-constant elements should be allowed in both, but then we don't need it for the legacy support of `[]` syntax for compile-time lists.
+
+It's really easy to add support for non-constant elements in list expressions, but before we do that we should decide whether list syntax should be changed to `#[]`.
 
 ## Tuple types, literals and initializers
 * The *tuple literal* `(1, 2)` is a value of type `(int64, int64)`, which is a *tuple type*.
