@@ -40,7 +40,7 @@ It would make sense to permit the `[...]` syntax also for array initializers. We
 
 ## List literals
 
-Another possibility is to change the syntax of compile-time heterogeneous lists, from today's `[x,y,z]` into `#[x,y,z]`, and use the syntax `[x,y,z]` as a shorthand for `cast([x,y,z], <common type of x, y and z>)`. run-time list literals.
+Another possibility is to change the syntax of compile-time heterogeneous lists, from today's `[x,y,z]` into `#[x,y,z]`, and use the syntax `[x,y,z]` as a shorthand for `cast([x,y,z], <common type of x, y and z>)`.
 
 ### List literals
 New proposed syntax `[x,y,z]` for list literals. This is an expression, which allows indexing; `[x,y,z][i]` is allowed even for non-constant `i`. The most important use case is `register r[i<4] @ [1, 2, 3, 5][i]`. The type of `[x,y,z][i]` would be the common type of x, y and z, which has funny effect in some corners (`[1, 2, 3.0][1]` evaluates to 2.0, and `[-1, x][0] < 0` evaluates to `false` iff typeof(x) is `uint64`). A list literal will not be a value by itself; it's only accessible through direct indexing or as the iterable of a `foreach`/`select` statement.
