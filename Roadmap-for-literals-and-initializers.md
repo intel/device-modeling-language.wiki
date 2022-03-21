@@ -34,37 +34,30 @@ With the addition of tuples as run-time values, the only thing that would preven
 ## Common type
 The type of the expression `a ? b : c` is the *common type* of `b` and `c`. C has an extremely complex definition of this, today DML has a simpler but somewhat vague definition. We want to make this definition clearer; in particular we need a definition that guarantees that "common type" is an associative binary operator on types ("common type" would be a partial function, whose value would behave as the LUB of a semilattice). The idea is that this allows us to infer a base type from a list literal, e.g. given `uint64 x`, `int64 y`, the common type of `1`, `x`, `y` is `uint64`, so the list literal `[1,x,y]` would evaluate to a list of `uint64`.
 
-## Compile-time lists
-We want to change the syntax of compile-time heterogeneous lists, from today's `[x,y,z]` into `#[x,y,z]`. Hopefully it can eventually be deprecated. We hope that homogeneous compile-time lists can be converted to run-time list literals.
+## List initializers
+
+It would make sense to permit the `[...]` syntax also for array initializers. We can eventually deprecate the `{...}` syntax for array initializers. List initializers could also be used for other list-like types, like the planned vector types. Together with eventually permitting initializers in new places, this means that methods with array parameters can be called like `m([3,4])`, and irregular register offsets can be expressed as `register r @ cast([20,10,30], int[3])[1]`.
 
 ## List literals
-New proposed syntax `[x,y,z]` for list literals. This is an expression. Unlike today's `[x,y,z]`, the expression would evaluate to a value. The value would have an intrinsic type, probably defined as an array of N non-const elements. The type is visible if indexing the literal directly, which also is an important use case: `register r[i<4] @ [1, 2, 3, 5][i]`. (Technically, the type is also visible if assigned to a `void *`, although that would be bad practice).
 
-An open question is if list literals should have the special property that they allow implicit conversion to arrays of different but similar types, e.g. `int64[4]` to `uint8[4]`. Probably possible, but the value is unclear since it's mostly useful in contexts where we want to allow initializers -- and in those contexts `[...]` would be list initializer syntax and the element type is unambiguous.
+Another possibility is to change the syntax of compile-time heterogeneous lists, from today's `[x,y,z]` into `#[x,y,z]`, and use the syntax `[x,y,z]` as a shorthand for `cast([x,y,z], <common type of x, y and z>)`. run-time list literals.
 
-List literals are *constant* if all values are constant. Indexing a constant list literal with a constant evaluates to a constant value.
+### List literals
+New proposed syntax `[x,y,z]` for list literals. This is an expression, which allows indexing; `[x,y,z][i]` is allowed even for non-constant `i`. The most important use case is `register r[i<4] @ [1, 2, 3, 5][i]`. The type of `[x,y,z][i]` would be the common type of x, y and z, which has funny effect in some corners (`[1, 2, 3.0][1]` evaluates to 2.0, and `[-1, x][0] < 0` evaluates to `false` iff typeof(x) is `uint64`). A list literal will not be a value by itself; it's only accessible through direct indexing or as the iterable of a `foreach`/`select` statement.
 
-### Type
+A list literal is *constant* if all values are constant. Indexing a constant list literal with a constant evaluates to a constant value.
 
-Naively, it would seem to make sense to give list literals the `TArray` type. However, array types are strange in C; e.g. you cannot assign between two arrays (while you _can_ assign between two instances of `struct { int _[3]; }`, for instance). We could consider creating a new type `TList` for list literals, represented in C as a struct-wrapped array, which can be implicit cast to TPtr just like a TArray. I.e., TList would be a more capable variant of TArray. It's unclear what this would give though, given that an array initializer is a valid assignment RHS. Note that we would need to preserve the existing TArray for compatibility with C APIs.
-
-### Lifespan
-
-The lifespan of a list literal is problematic in the same way as [compound literals](#compound-literals).
-
-One alternative could be to introduce a type `TList` for list literals, but let it be a *less* capable type than `TArray`, with the difference that TList is incompatible with TPtr. If we also say that list literals are not lvalues, then there is no way to save a reference to a list literal. So the only remaining ways to use them are the expression statement, `[#]foreach/select` iterable, and index expression, and the lifespan problem is easy to solve for these.
-
-But on the other hand, this means that we can just as well drop the idea of list literals as values; we can just as well view them as non-values that may appear in index expressions or foreach/select (and probably drop support for using them in expression statements, which would be useless anyway).
+The reason why `[1,2,3]` is not considered a value, is that it has the same lifespan problems as [compound literals](#compound-literals). If we overcome this problem, then we can make `[1,2,3]` a value, but it's unclear how useful that would be when we support [1,2,3] as syntax for array initializers.
 
 ### Migration considerations
 
-Changing `[]` to literals would be problematic for compatibility: Today there is code with heterogeneous lists or lists of non-values; this is not valid for a list literal.
+Changing `[]` to `#[]` would be problematic for compatibility: Today there is `[]` lists that are heterogeneous or contain non-values; this is not valid for a list literal.
 
-Initially we can fill this gap with irregular semantics, e.g. `[a,b]` is evaluated to a list literal if `a` and `b` are values that have a common type, and is re-interpreted as `#[a,b]` otherwise. We can slowly deprecate the latter case.
+Initially we can fill this gap with irregular semantics, e.g. `[a,b]` is evaluated to a list literal if `a` and `b` are values that have a common type, and is re-interpreted as `#[a,b]` otherwise. We can slowly deprecate the latter case. We can permit compile-time lists with non-constant values only with `#[]` syntax.
 
-## List initializers
+## Non-constant elements in list expressions
 
-With `[...]` as a syntax for list literals, it would make sense to permit the same syntax also for array initializers. We can eventually deprecate the `{...}` syntax for array initializers. List initializers could also be used for other list-like types, like the planned vector types.
+We should add support for non-constant elements, such as `[1,2,x]`. If we split the syntax into list literals `[]` and compile-time lists `#[]`, then non-constant elements should be allowed in both, but then we don't need it for the legacy support of `[]` syntax for compile-time lists.
 
 ## Tuple types, literals and initializers
 * The *tuple literal* `(1, 2)` is a value of type `(int64, int64)`, which is a *tuple type*.
