@@ -44,7 +44,17 @@ An open question is if list literals should have the special property that they 
 
 List literals are *constant* if all values are constant. Indexing a constant list literal with a constant evaluates to a constant value.
 
-The lifespan of a list literal is problematic in the same way as [compound literals](#compound-literals). We can possibly say that the types of list literals (TList) and array compound literals (TArray) are different, where the latter is a subtype of the former, with the difference that TList is incompatible with TPtr, and also say that list literals are not lvalues.
+### Type
+
+Naively, it would seem to make sense to give list literals the `TArray` type. However, array types are strange in C; e.g. you cannot assign between two arrays (while you _can_ assign between two instances of `struct { int _[3]; }`, for instance). We could consider creating a new type `TList` for list literals, represented in C as a struct-wrapped array, which can be implicit cast to TPtr just like a TArray. I.e., TList would be a more capable variant of TArray. It's unclear what this would give though, given that an array initializer is a valid assignment RHS. Note that we would need to preserve the existing TArray for compatibility with C APIs.
+
+### Lifespan
+
+The lifespan of a list literal is problematic in the same way as [compound literals](#compound-literals).
+
+One alternative could be to introduce a type `TList` for list literals, but let it be a *less* capable type than `TArray`, with the difference that TList is incompatible with TPtr. If we also say that list literals are not lvalues, then there is no way to save a reference to a list literal. So the only remaining ways to use them are the expression statement, `[#]foreach/select` iterable, and index expression, and the lifespan problem is easy to solve for these.
+
+But on the other hand, this means that we can just as well drop the idea of list literals as values; we can just as well view them as non-values that may appear in index expressions or foreach/select (and probably drop support for using them in expression statements, which would be useless anyway).
 
 ### Migration considerations
 
