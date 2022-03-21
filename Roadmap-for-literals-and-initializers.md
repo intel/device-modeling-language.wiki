@@ -81,7 +81,7 @@ The key type is possibly restricted to strings and uint64. The dictionary's valu
 
 `[]` as an initializer works fine both for arrays and dictionaries.
 
-`[]` as an expression is a special value that supports the operations of dictionaries and lists, and produces the same result as an empty dictionary or list would produce.
+`[]` as an expression is not allowed initially. We *could* permit it, and let it represent a special value that supports the operations of dictionaries and lists, producing the same result as an empty dictionary or list would produce (i.e., indexing disallowed, and iteration ends immediately).
 
 ## Grammar
 
