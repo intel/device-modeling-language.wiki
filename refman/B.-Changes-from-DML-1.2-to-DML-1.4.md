@@ -125,7 +125,7 @@ In very DML 1.4 file, this must be the first declaration.
 inline method foo(inline a) ...
 ```
 
-The syntax for [inlining a method](3.-DML-1.4#inline-methods)
+The syntax for [inlining a method](3.-Device-Modeling-Language,-version-1.4#inline-methods)
 call has changed. It is now strictly an attribute of the method being
 _called_, declaring itself to be inline and which arguments are inline.
 
@@ -134,7 +134,7 @@ _called_, declaring itself to be inline and which arguments are inline.
 ```
 
 Return values are no longer named in
-[method declarations](3.-DML-1.4#methods-detailed), rather only their types
+[method declarations](3.-Device-Modeling-Language,-version-1.4#methods-detailed), rather only their types
 need to be declared. This also means they are not
 inherently available as variables in the method body scope.
 
@@ -144,13 +144,13 @@ local bool c;
 ```
 
 Previously, these variables were declared as return values. They are now
-declared as [locals](3.-DML-1.4#local-statements) instead.
+declared as [locals](3.-Device-Modeling-Language,-version-1.4#local-statements) instead.
 
 ```
 #if (a == 0) {
 ```
 
-The [`#if`](3.-DML-1.4#if-else-statements) syntax is useful to do
+The [`#if`](3.-Device-Modeling-Language,-version-1.4#if-else-statements) syntax is useful to do
 compile-time evaluation of constants, in DML 1.2 this would be done with
 regular `if`.
 
@@ -165,13 +165,13 @@ method bar(int a) throws
 ```
 
 A method that might throw must be annotated with the
-[`throws`](3.-DML-1.4#input-parameters-and-return-values) keyword.
+[`throws`](3.-Device-Modeling-Language,-version-1.4#input-parameters-and-return-values) keyword.
 
 ```
 register r[i < 20] ...
 ```
 
-The syntax for [object arrays](3.-DML-1.4#object-declarations)
+The syntax for [object arrays](3.-Device-Modeling-Language,-version-1.4#object-declarations)
 has changed. The index name can no longer be implicit, and the
 range syntax is now `[index < size]`.
 
@@ -200,7 +200,7 @@ implement the after read logic.
 field f  @ [7:0];
 ```
 
-The syntax for [field declarations](3.-DML-1.4#field-declarations) has
+The syntax for [field declarations](3.-Device-Modeling-Language,-version-1.4#field-declarations) has
 changed, you must now specify an `@` before the bit range of the field.
 
 ```
@@ -208,7 +208,7 @@ session bool c;
 ```
 
 Data declarations have been replaced with
-[session](3.-DML-1.4#session-variables) declarations.
+[session](3.-Device-Modeling-Language,-version-1.4#session-variables) declarations.
 
 ```
 template t1 {
@@ -225,7 +225,7 @@ attribute a is (int64_attr, t1, t2) {
 The parameter override behaviour has been made stricter. In the case where
 multiple declarations of a parameter conflict DML will not pick a particular
 declaration if it is the only non-default one, rather it will check the
-[template hierarchy](3.-DML-1.4#templates) to determine which declarations
+[template hierarchy](3.-Device-Modeling-Language,-version-1.4#templates) to determine which declarations
 override which.
 
 ```

@@ -279,7 +279,7 @@ that object's name is reserved within the scope of the shared
 method.  I.e., if a shared method tries to access a symbol that
 isn't accessible, then ENSHARED is reported, even before looking
 for the symbol in the global scope. Section
-[x](3.-DML-1.4#shared-methods) describes which template symbols
+[x](3.-Device-Modeling-Language,-version-1.4#shared-methods) describes which template symbols
 are accessible from a shared method.
 </dd>
   <dt><b>
@@ -304,7 +304,7 @@ Ambiguous invocation of default implementation [EAMBDEFAULT]</b></dt>
 A method may not invoke its default implementation if multiple
 methods are overridden, and the template inheritance graph is
 insufficient to infer that one default implementation overrides
-the others. See section [x](3.-DML-1.4#calling-methods) for details.
+the others. See section [x](3.-Device-Modeling-Language,-version-1.4#calling-methods) for details.
 </dd>
   <dt><b>
 
