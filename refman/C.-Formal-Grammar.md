@@ -44,13 +44,13 @@
  <i> session_decl </i> </dd>
 <dt><i>session_decl</i> &rarr;</dt>
 <dd>
- <i> data </i> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <i> data </i> <i> named_cdecl </i> "<b>=</b>" <i> initializer </i> "<b>;</b>" </dd>
+ <i> data </i> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <i> data </i> <i> named_cdecl </i> "<b>=</b>" <i> initializer </i> "<b>;</b>" <br/><b>|</b> <i> data </i> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" "<b>;</b>" <br/><b>|</b> <i> data </i> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" "<b>=</b>" <i> initializer </i> "<b>;</b>" </dd>
 <dt><i>object</i> &rarr;</dt>
 <dd>
  <i> saved_decl </i> </dd>
 <dt><i>saved_decl</i> &rarr;</dt>
 <dd>
- <b>saved</b> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <b>saved</b> <i> named_cdecl </i> "<b>=</b>" <i> initializer </i> "<b>;</b>" </dd>
+ <b>saved</b> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <b>saved</b> <i> named_cdecl </i> "<b>=</b>" <i> initializer </i> "<b>;</b>" <br/><b>|</b> <b>saved</b> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" "<b>;</b>" <br/><b>|</b> <b>saved</b> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" "<b>=</b>" <i> initializer </i> "<b>;</b>" </dd>
 <dt><i>object</i> &rarr;</dt>
 <dd>
  <b>connect</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>interface</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>attribute</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>bank</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>event</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>group</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>port</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>implement</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>subdevice</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> </dd>
@@ -270,18 +270,21 @@
 <dt><i>bracketed_string_literal</i> &rarr;</dt>
 <dd>
  <i> composed_string_literal </i> <br/><b>|</b> "<b>(</b>" <i> composed_string_literal </i> "<b>)</b>" </dd>
+<dt><i>single_initializer</i> &rarr;</dt>
+<dd>
+ <i> expression </i> <br/><b>|</b> "<b>{</b>" <i> single_initializer_list </i> "<b>}</b>" <br/><b>|</b> "<b>{</b>" <i> single_initializer_list </i> "<b>,</b>" "<b>}</b>" </dd>
 <dt><i>initializer</i> &rarr;</dt>
 <dd>
- <i> expression </i> <br/><b>|</b> "<b>{</b>" <i> initializer_list </i> "<b>}</b>" <br/><b>|</b> "<b>{</b>" <i> initializer_list </i> "<b>,</b>" "<b>}</b>" </dd>
-<dt><i>initializer_list</i> &rarr;</dt>
+ <i> single_initializer </i> <br/><b>|</b> "<b>(</b>" <i> single_initializer </i> "<b>,</b>" <i> single_initializer_list </i> "<b>)</b>" </dd>
+<dt><i>single_initializer_list</i> &rarr;</dt>
 <dd>
- <i> initializer </i> <br/><b>|</b> <i> initializer_list </i> "<b>,</b>" <i> initializer </i> </dd>
-<dt><i>initializer</i> &rarr;</dt>
+ <i> single_initializer </i> <br/><b>|</b> <i> single_initializer_list </i> "<b>,</b>" <i> single_initializer </i> </dd>
+<dt><i>single_initializer</i> &rarr;</dt>
 <dd>
  "<b>{</b>" <i> designated_struct_initializer_list </i> "<b>}</b>" <br/><b>|</b> "<b>{</b>" <i> designated_struct_initializer_list </i> "<b>,</b>" "<b>}</b>" </dd>
 <dt><i>designated_struct_initializer</i> &rarr;</dt>
 <dd>
- "<b>.</b>" <i> ident </i> "<b>=</b>" <i> initializer </i> </dd>
+ "<b>.</b>" <i> ident </i> "<b>=</b>" <i> single_initializer </i> </dd>
 <dt><i>designated_struct_initializer_list</i> &rarr;</dt>
 <dd>
  <i> designated_struct_initializer </i> <br/><b>|</b> <i> designated_struct_initializer_list </i> "<b>,</b>" <i> designated_struct_initializer </i> </dd>
@@ -290,16 +293,16 @@
  <i> statement_except_hashif </i> </dd>
 <dt><i>statement_except_hashif</i> &rarr;</dt>
 <dd>
- <i> compound_statement </i> <br/><b>|</b> <i> local </i> "<b>;</b>" <br/><b>|</b> <i> saved_decl </i> <br/><b>|</b> <i> assign_stmt </i> "<b>;</b>" <br/><b>|</b> <i> assignop </i> "<b>;</b>" </dd>
+ <i> compound_statement </i> <br/><b>|</b> <i> local </i> "<b>;</b>" <br/><b>|</b> <i> assign_stmt </i> "<b>;</b>" <br/><b>|</b> <i> assignop </i> "<b>;</b>" </dd>
 <dt><i>assign_stmt</i> &rarr;</dt>
 <dd>
- <i> assign_chain </i> </dd>
+ <i> assign_chain </i> <br/><b>|</b> <i> tuple_literal </i> "<b>=</b>" <i> initializer </i> </dd>
 <dt><i>assign_chain</i> &rarr;</dt>
 <dd>
- <i> assign_target </i> "<b>=</b>" <i> assign_chain </i> <br/><b>|</b> <i> assign_target </i> "<b>=</b>" <i> initializer </i> </dd>
-<dt><i>assign_target</i> &rarr;</dt>
+ <i> expression </i> "<b>=</b>" <i> assign_chain </i> <br/><b>|</b> <i> expression </i> "<b>=</b>" <i> initializer </i> </dd>
+<dt><i>tuple_literal</i> &rarr;</dt>
 <dd>
- <i> expression </i> <br/><b>|</b> "<b>(</b>" <i> expression </i> "<b>,</b>" <i> expression_list_ntc_nonempty </i> "<b>)</b>" </dd>
+ "<b>(</b>" <i> expression </i> "<b>,</b>" <i> expression_list_ntc_nonempty </i> "<b>)</b>" </dd>
 <dt><i>statement_except_hashif</i> &rarr;</dt>
 <dd>
  "<b>;</b>" <br/><b>|</b> <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>if</b> "<b>(</b>" <i> expression </i> "<b>)</b>" <i> statement </i> <br/><b>|</b> <b>if</b> "<b>(</b>" <i> expression </i> "<b>)</b>" <i> statement </i> <b>else</b> <i> statement </i> </dd>
@@ -356,7 +359,7 @@
  <b>case</b> <i> expression </i> "<b>:</b>" <br/><b>|</b> <b>default</b> "<b>:</b>" </dd>
 <dt><i>statement_except_hashif</i> &rarr;</dt>
 <dd>
- <b>goto</b> <i> ident </i> "<b>;</b>" <br/><b>|</b> <b>break</b> "<b>;</b>" <br/><b>|</b> <b>continue</b> "<b>;</b>" <br/><b>|</b> <b>throw</b> "<b>;</b>" <br/><b>|</b> <b>return</b> "<b>;</b>" <br/><b>|</b> <b>return</b> <i> assign_target </i> "<b>;</b>" <br/><b>|</b> <i> error_stmt </i> </dd>
+ <b>goto</b> <i> ident </i> "<b>;</b>" <br/><b>|</b> <b>break</b> "<b>;</b>" <br/><b>|</b> <b>continue</b> "<b>;</b>" <br/><b>|</b> <b>throw</b> "<b>;</b>" <br/><b>|</b> <b>return</b> "<b>;</b>" <br/><b>|</b> <b>return</b> <i> initializer </i> "<b>;</b>" <br/><b>|</b> <i> error_stmt </i> </dd>
 <dt><i>error_stmt</i> &rarr;</dt>
 <dd>
  <b>error</b> "<b>;</b>" <br/><b>|</b> <b>error</b> <i> bracketed_string_literal </i> "<b>;</b>" </dd>
@@ -381,9 +384,12 @@
 <dt><i>static</i> &rarr;</dt>
 <dd>
  <b>session</b> </dd>
+<dt><i>local_decl_kind</i> &rarr;</dt>
+<dd>
+ <i> local_keyword </i> <br/><b>|</b> <i> static </i> </dd>
 <dt><i>local</i> &rarr;</dt>
 <dd>
- <i> local_keyword </i> <i> cdecl </i> <br/><b>|</b> <i> static </i> <i> cdecl </i> <br/><b>|</b> <i> local_keyword </i> <i> cdecl </i> "<b>=</b>" <i> initializer </i> <br/><b>|</b> <i> static </i> <i> cdecl </i> "<b>=</b>" <i> initializer </i> </dd>
+ <i> local_decl_kind </i> <i> cdecl </i> <br/><b>|</b> <b>saved</b> <i> cdecl </i> <br/><b>|</b> <i> local_decl_kind </i> <i> cdecl </i> "<b>=</b>" <i> initializer </i> <br/><b>|</b> <b>saved</b> <i> cdecl </i> "<b>=</b>" <i> initializer </i> <br/><b>|</b> <i> local_decl_kind </i> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" <br/><b>|</b> <b>saved</b> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" <br/><b>|</b> <i> local_decl_kind </i> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" "<b>=</b>" <i> initializer </i> <br/><b>|</b> <b>saved</b> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" "<b>=</b>" <i> initializer </i> </dd>
 <dt><i>objident_list</i> &rarr;</dt>
 <dd>
  <i> objident </i> <br/><b>|</b> <i> objident_list </i> "<b>,</b>" <i> objident </i> </dd>

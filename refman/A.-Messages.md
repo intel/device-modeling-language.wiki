@@ -464,6 +464,18 @@ is explicitly defined, such as a local variable or a register field.
 </dd>
   <dt><b>
 
+call to method '...' in unsupported context [EAPPLYMETH]</b></dt>
+  <dd>
+
+Calls to inline methods, methods that may throw, or methods that have
+multiple output parameters cannot be used as arbitrary expressions. In DML
+1.2, any such method must be called via the `call` or `inline` statements,
+and in DML 1.4 any such method must be called either as a standalone
+statement, or as an initializer (e.g., RHS of an assignment or argument of
+a `return` statement).
+</dd>
+  <dt><b>
+
 cannot assign to inlined parameter: '...' [EASSINL]</b></dt>
   <dd>
 
