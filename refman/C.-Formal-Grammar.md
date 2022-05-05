@@ -59,7 +59,7 @@
  <b>default</b> <br/><b>|</b> &lt;empty&gt; </dd>
 <dt><i>method</i> &rarr;</dt>
 <dd>
- <b>method</b> <i> objident </i> <i> method_params_typed </i> <i> maybe_default </i> <i> compound_statement </i> <br/><b>|</b> <b>inline</b> <b>method</b> <i> objident </i> <i> method_params_maybe_untyped </i> <i> maybe_default </i> <i> compound_statement </i> </dd>
+ <i> method_qualifiers </i> <b>method</b> <i> objident </i> <i> method_params_typed </i> <i> maybe_default </i> <i> compound_statement </i> <br/><b>|</b> <b>inline</b> <b>method</b> <i> objident </i> <i> method_params_maybe_untyped </i> <i> maybe_default </i> <i> compound_statement </i> </dd>
 <dt><i>arraydef</i> &rarr;</dt>
 <dd>
  <i> ident </i> "<b>&lt;</b>" <i> expression </i> <br/><b>|</b> <i> ident </i> "<b>&lt;</b>" <i>"..."</i> </dd>
@@ -68,7 +68,10 @@
  &lt;empty&gt; <br/><b>|</b> <i> template_stmts </i> <i> template_stmt </i> </dd>
 <dt><i>template_stmt</i> &rarr;</dt>
 <dd>
- <i> object_statement_or_typedparam </i> <br/><b>|</b> <b>shared</b> <b>method</b> <i> shared_method </i> </dd>
+ <i> object_statement_or_typedparam </i> <br/><b>|</b> <b>shared</b> <i> method_qualifiers </i> <b>method</b> <i> shared_method </i> </dd>
+<dt><i>method_qualifiers</i> &rarr;</dt>
+<dd>
+ &lt;empty&gt; <br/><b>|</b> <b>independent</b> <br/><b>|</b> <b>independent</b> <b>startup</b> <br/><b>|</b> <b>independent</b> <b>startup</b> <b>memoized</b> </dd>
 <dt><i>shared_method</i> &rarr;</dt>
 <dd>
  <i> ident </i> <i> method_params_typed </i> "<b>;</b>" <br/><b>|</b> <i> ident </i> <i> method_params_typed </i> <b>default</b> <i> compound_statement </i> <br/><b>|</b> <i> ident </i> <i> method_params_typed </i> <i> compound_statement </i> </dd>
@@ -92,7 +95,7 @@
  <i> object_statement_or_typedparam </i> <br/><b>|</b> <i> bad_shared_method </i> </dd>
 <dt><i>bad_shared_method</i> &rarr;</dt>
 <dd>
- <b>shared</b> <b>method</b> <i> shared_method </i> </dd>
+ <b>shared</b> <i> method_qualifiers </i> <b>method</b> <i> shared_method </i> </dd>
 <dt><i>toplevel</i> &rarr;</dt>
 <dd>
  <b>export</b> <i> expression </i> <b>as</b> <i> expression </i> "<b>;</b>" </dd>

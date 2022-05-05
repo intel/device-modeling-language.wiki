@@ -476,6 +476,16 @@ a `return` statement).
 </dd>
   <dt><b>
 
+cannot access device instance in device independent context [EINDEPENDENTVIOL]</b></dt>
+  <dd>
+
+Expressions that depend on values stored in a device instance cannot be
+evaluated in contexts where the device instance is not available. This
+is within static contexts -- for example when initializing typed
+template parameters -- or within independent methods.
+</dd>
+  <dt><b>
+
 cannot assign to inlined parameter: '...' [EASSINL]</b></dt>
   <dd>
 
@@ -489,6 +499,15 @@ cannot assign to this expression: '...' [EASSIGN]</b></dt>
 
 The target of the assignment is not an l-value, and thus cannot be
 assigned to.
+</dd>
+  <dt><b>
+
+cannot convert this method reference to a function pointer [ESTATICEXPORT]</b></dt>
+  <dd>
+
+A method reference can only be converted to a function pointer if the
+method is non-inline, non-shared, non-throwing, and declared outside an
+object array.
 </dd>
   <dt><b>
 
@@ -1216,6 +1235,14 @@ trying to index something that isn't an array: '...' [ENARRAY]</b></dt>
 
 Indexing can only be applied to arrays, integers (bit-slicing),
 and lists.
+</dd>
+  <dt><b>
+
+typed parameter definitions may not contain independent methods calls [ETYPEDPARAMVIOL]</b></dt>
+  <dd>
+
+Independent method calls are not allowed within the definitions of
+typed parameters.
 </dd>
   <dt><b>
 
