@@ -1332,6 +1332,16 @@ The data type is not defined in the DML code.
 </dd>
   <dt><b>
 
+unknown value identifier in the operand of 'sizeof': '...' [EIDENTSIZEOF]</b></dt>
+  <dd>
+
+A variant of the EIDENT message exclusive to usages of `sizeof`: it is
+emitted when the operand of `sizeof` makes use of an identifier which is
+not present in value scope, but *is* present in type scope.
+This likely means `sizeof` was used when `sizeoftype` was intended.
+</dd>
+  <dt><b>
+
 unserializable type: ... [ESERIALIZE]</b></dt>
   <dd>
 
