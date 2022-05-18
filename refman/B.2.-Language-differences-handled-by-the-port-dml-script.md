@@ -420,6 +420,12 @@ Method output parameters must have explicit types in DML 1.4. The
 automatic conversion script will convert untyped output parameters
 to `uint64`.
 </dd>
+  <dt>PUNDEFOFFS</dt>
+  <dd>
+
+`undefined` is no longer a valid offset for registers; `unmapped_offset`
+should be used instead.
+</dd>
   <dt>PVAL</dt>
   <dd>
 
