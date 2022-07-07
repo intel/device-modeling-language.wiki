@@ -360,6 +360,14 @@ that has a name.
 </dd>
   <dt><b>
 
+array has too many elements (<i>N</i> &gt;= 2147483648) [EASZLARGE]</b></dt>
+  <dd>
+
+Object arrays with huge dimensions are not allowed; the product of
+dimension sizes must be smaller than 2<sup>31</sup>.
+</dd>
+  <dt><b>
+
 array index out of bounds [EOOB]</b></dt>
   <dd>
 
@@ -508,13 +516,6 @@ cannot convert this method reference to a function pointer [ESTATICEXPORT]</b></
 A method reference can only be converted to a function pointer if the
 method is non-inline, non-shared, non-throwing, and declared outside an
 object array.
-</dd>
-  <dt><b>
-
-cannot declare a multi-dimensional ... in simics 5 [EMDOBJECT]</b></dt>
-  <dd>
-
-Bank arrays and port arrays cannot be multi-dimensional in simics 5
 </dd>
   <dt><b>
 
