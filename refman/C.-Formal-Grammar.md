@@ -284,7 +284,7 @@
  <i> single_initializer </i> <br/><b>|</b> <i> single_initializer_list </i> "<b>,</b>" <i> single_initializer </i> </dd>
 <dt><i>single_initializer</i> &rarr;</dt>
 <dd>
- "<b>{</b>" <i> designated_struct_initializer_list </i> "<b>}</b>" <br/><b>|</b> "<b>{</b>" <i> designated_struct_initializer_list </i> "<b>,</b>" "<b>}</b>" </dd>
+ "<b>{</b>" <i> designated_struct_initializer_list </i> "<b>}</b>" <br/><b>|</b> "<b>{</b>" <i> designated_struct_initializer_list </i> "<b>,</b>" "<b>}</b>" <br/><b>|</b> "<b>{</b>" <i> designated_struct_initializer_list </i> "<b>,</b>" <i>"..."</i> "<b>}</b>" </dd>
 <dt><i>designated_struct_initializer</i> &rarr;</dt>
 <dd>
  "<b>.</b>" <i> ident </i> "<b>=</b>" <i> single_initializer </i> </dd>
