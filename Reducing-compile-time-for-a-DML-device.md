@@ -42,7 +42,7 @@ Compile times are often dominated by huge register banks, which are seldom modif
 
 ## Avoid creating explicit register objects for "dumb" registers
 
-### Table driven C implementation
+If modeling a large system on enterprise scale, bank definitions are usually produced from a hardware description language such as IPXACT, to provide things like register offsets and access patterns such as "read-only". These simple definitions are often sufficient for a vast majority of all registers; only a small subset of registers need to declare additional side-effects in DML code. This means that the expressive power of DML is overkill for providing register implementations. It is fairly easy to write your own table-based register dispatcher in C tuned for your particular IPXACT dialect, and it is possible to create a combined model where registers with side-effects are modeled in DML and remaining registers are delegated to that table-based C model.
 
 ### Machine-generated bank declarations
 Instead of generating one template per bank, generate one template per register, and only instantiate the registers that you access or override. This avoids expensive processing of registers that you never access.
