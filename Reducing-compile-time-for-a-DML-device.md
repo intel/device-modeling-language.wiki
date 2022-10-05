@@ -1,4 +1,4 @@
-Compilation of DML devices is often rather slow, which harms productivity. This page describes why compilation is slow, and lists some tricks to overcome these.
+Compilation of DML devices can sometimes be slow, which harms productivity. This page describes why compilation may be slow, and lists some tricks to overcome these.
 
 ## Why DMLC is slow
 * A device that is slow to compile usually has thousands of registers, which is also what dominates the total size of DML input files.
