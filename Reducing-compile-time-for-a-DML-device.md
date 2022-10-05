@@ -21,7 +21,7 @@ Compilation of DML devices is often rather slow, which harms productivity. This 
      c          137.433
      total      391.375
   ```
-* If time is dominated by C compilation, then try passing `--split-c-file=1000000` to DMLC. The output will be split in megabyte-sized chunks. You can compare timestamps of these files to see which ones were extra slow to generate, and if you compile them sequentially (`for x in *-dml-*.c ; do gcc $x ; done`) then you can see which ones are expensive for GCC to compile. DMLC often generates many similar functions at the same time, so looking at the first function declaration of every file (`grep -m 1 -B 2 '^{' *-dml-*.c |grep -v -e -# -e ':{' -e ^--`) you can often get a fair estimate of culprits.
+* If time is dominated by C compilation, then try passing `--split-c-file=1000000` to DMLC. The output will be split in megabyte-sized chunks. You can compare timestamps of these files to see which ones were extra slow to generate, and if you compile them sequentially (`for x in *-dml-*.c ; do gcc $x ; done`) then you can see which ones are expensive for GCC to compile. DMLC often generates many similar functions at the same time, so looking at the first function declaration of every file (`grep -m 1 -B 2 '^{' *-dml-*.c |grep -v -e -# -e ':{' -e ^--`) you can often get a fair estimate of culprits. Functions named `_DML_M_*` come from non-shared methods.
 
 ## Move to DML 1.4
 
@@ -32,6 +32,8 @@ If your device is on DML 1.2, then moving to 1.4 will usually boost compile time
 The default is to run gcc -O2, which adds some time. -O0 gives slower code, but device models are usually not that critical.
 
 ## Make methods shared to reduce code explosion
+
+If a large part of time is spent generating or compiling C files named `_DML_M_*`, then you probably have a template (or `in each` block) that is instantiated many times. The C function name is constructed from the DML object name plus the method name, so try to spot recurring patterns for functions with similar endings. Changing a declaration from `method m(..) { .. }` into `shared method m(..) { ... }` will allow DMLC to share its implementation across all instantiations of the template. A `shared` method declaration however requires some extra care, in particular you can only access `param`s which you have assigned a type (like `param foo : int;`), you can only access other objects through typed parameters (like `param companion_reg : register; param companion_reg = cast(other_bank.my_reg, register);`), and you can only call shared methods. However, converting your most commonly used methods into shared methods is well worth the effort in terms of reduced compile times.
 
 ## Use pypy
 
