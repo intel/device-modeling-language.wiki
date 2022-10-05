@@ -38,6 +38,7 @@ The default is to run gcc -O2, which adds some time. -O0 gives slower code, but 
 The pypy interpreter often speeds up the DMLC part of the build by around 5x for large files (but 2x slower for tiny files). The [README](https://github.com/intel/device-modeling-language/blob/main/README.md) explains how to set it up.
 
 ## Break out smaller devices for unit testing DML code
+Compile times are often dominated by huge register banks, which are seldom modified. In day-to-day work, when implementing an isolated piece of logic in some common DML file, then waiting a minute for that huge register bank to compile is a waste of time. Instead, create a small stub DML device that makes use of your common code in a minimal fashion, and write a small unit test for this stub to verify that the logic in your common code works as intended. The time needed to compile and test your code is now reduced to a second or two which is a huge increase in productivity. Of course you will still need to compile the full device to validate that it works in practice within the full system, but you don't need to do this as often.
 
 ## Avoid creating explicit register objects for "dumb" registers
 
