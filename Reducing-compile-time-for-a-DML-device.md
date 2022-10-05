@@ -9,8 +9,8 @@ Compilation of DML devices is often rather slow, which harms productivity. This 
 
 ## Profile your compilation
 
-* Run `make V=1` to get relevant DMLC and GCC command-lines
-* Run these commands in isolation, use e.g. `time` to time the command
+* Run `make V=1` to get relevant DMLC and GCC command-lines. Make sure to copy the full command lines for compilation. Note that commands `dmlc --dep` and `gcc -M` are for dependency files and largely irrelevant.
+* Run these commands in isolation, use e.g. `time` to time the command. Note that commands should be run from the `linux64/obj/modules/MODULENAME` directory.
   * If you work on a multi-user machine then profiling results can depend too much on the machine's load; in this case you may want to move your code to a local machine with exclusive access to the CPU. Use the `DMLC_DUMP_INPUT_FILES` env variable as described in the [README](https://github.com/intel/device-modeling-language/blob/main/README.md).
 * Compile a DMLC locally to enable some extra profiling flags. The simplest is to edit [`py/dml/dmlc.py`](https://github.com/intel/device-modeling-language/blob/main/py/dml/dmlc.py) and set `time_dmlc = True`. This adds a printout like:
   ```
