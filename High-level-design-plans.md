@@ -18,3 +18,9 @@ B. Optionally hidden elements, e.g. disabled registers
 
 * dynamic ports are problematic, port arrays can't be port objects
 
+# RAII
+Avoid the need for explicit allocation by supporting automatic destruction when variables go out of scope. Exact 
+* primitive types (strings and data blobs)
+  * Includes RAII semantics for expressions like `"x" + "y"`.
+  * Unclear relation between RAII string type and `const char *` in type system; likely need implicit conversions.
+* vectors
