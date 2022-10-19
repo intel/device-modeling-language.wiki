@@ -2,8 +2,9 @@
 * C generation almost acceptable (faster vtable init left)
 * Python is slow. pypy plus static typing annotations, or reimplement parts in rust?
 * Develop DML code generator practices for avoiding huge banks
-* Dynamic register_view
-* Hands-on help for SSM and PSG infra
+  * Dynamic `register_view`
+* Offer hands-on help to SSM and PSG infra
+  * proactively?
 
 # Coroutines
 * hooks/channels
@@ -13,10 +14,11 @@
 
 # Dynamic objects
 Two options:
-A. Truly dynamic objects, e.g. instantiation-time config of array sizes
-B. Optionally hidden elements, e.g. disabled registers
+1. Truly dynamic objects, e.g. instantiation-time config of array sizes
+2. Optionally hidden elements, e.g. disabled registers
 
 * dynamic ports are problematic, port arrays can't be port objects
+* dynamic register_view
 
 # RAII
 Avoid the need for explicit allocation by supporting automatic destruction when variables go out of scope. Exact 
