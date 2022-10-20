@@ -18,6 +18,7 @@ Two options:
 2. Optionally hidden elements, e.g. disabled registers
 
 * dynamic ports are problematic, port arrays can't be port objects
+* registers: compile-time overlap checks not possible, must allow mutually exclusive regs with overlap. Also need dynamic offsets (even sizes?).
 * dynamic register_view
 
 # RAII
