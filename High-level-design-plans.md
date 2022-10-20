@@ -20,6 +20,7 @@ Two options:
 * dynamic ports are problematic, port arrays can't be port objects
 * registers: compile-time overlap checks not possible, must allow mutually exclusive regs with overlap. Also need dynamic offsets (even sizes?).
 * dynamic register_view
+  * two kinds of disabled registers: flexible instantiation-time config (overlapping, dynamic offset) visible in register_view; run-time toggle is a different use case, should not show up in register_view.
 
 # RAII
 Avoid the need for explicit allocation by supporting automatic destruction when variables go out of scope. Exact 
