@@ -28,3 +28,10 @@ Avoid the need for explicit allocation by supporting automatic destruction when 
   * Includes RAII semantics for expressions like `"x" + "y"`.
   * Unclear relation between RAII string type and `const char *` in type system; likely need implicit conversions.
 * vectors
+
+# Continuous flow of manageable hot potatoes
+* easy: hot potatoes form a heap, so `extract-min`.
+* harder to prioritize against longer-term tasks?
+
+# Cleanup runs
+* occasionally batch-fix easy issues, similar to doc-week?
