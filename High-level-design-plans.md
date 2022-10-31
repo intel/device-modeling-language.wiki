@@ -46,3 +46,14 @@ Avoid the need for explicit allocation by supporting automatic destruction when 
 
 # Cleanup runs
 * occasionally batch-fix easy issues, similar to doc-week?
+
+# Simulator Agnosticism
+* Attribute objects are oriented around the Simics-specific `attr_value_t` type. This presents the largest challenge so far for DML to become simulator agnostic, and must eventually be addressed. The DML team hasn't come to a consensus about what approach we should take.
+  * Erik wants all attributes to work through a `serialized_t` type. Values of serializable DML types can be converted to and from this type via `serialize`/`deserialize` primitives. This means serialized representations of types are external and simulator-specific.
+    * The fact serialized representation is external has unavoidable cons. It incurs a general obligation for backwards compatibility re. serialized representations beyond simple backwards checkpoint compatibility.
+    * Naively, this approach also means unions get messy to deserialize, we lose the strict type enforcement that typestrings give us today, and there are open questions how lists should be handled, but these things could possibly be addressed.
+  * Love wants attributes to work through a simulator-agnostic `attr_value_t`-like interface. Think, crib the concept of JSON &mdash; specifically, a specification of primitive (bools, ints, strings, etc.) and composite values (lists, dicts) &mdash; and add type enforcement. The way this simulator-agnostic attribute type is mapped to simulator interfaces are simulator-specific and external.
+    * This allows people to handle simulator-device interaction in very much the same way Simics allows today.
+    * Serializable types are mapped to the simulator-agnostic attribute value type in an internal way.
+    * The biggest question lies in how we design the simulator-agnostic type such that we can reasonably expect any simulator to be able to map it to its own interface. Love's opinion is to go the JSON route of keeping the primitive components of the attribute type specification simple, and then force implementations to deal with the specification as good as they can.
+      * A related question is how type enforcement can be designed such that it can be mapped to the interface of any arbitrary simulator.
