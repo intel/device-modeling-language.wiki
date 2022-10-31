@@ -51,7 +51,10 @@ Avoid the need for explicit allocation by supporting automatic destruction when 
 * Attribute objects are oriented around the Simics-specific `attr_value_t` type. This presents the largest challenge so far for DML to become simulator agnostic, and must eventually be addressed. The DML team hasn't come to a consensus about what approach we should take.
   * Erik wants all attributes to work through a `serialized_t` type. Values of serializable DML types can be converted to and from this type via `serialize`/`deserialize` primitives. This means serialized representations of types are external and simulator-specific.
     * The fact serialized representation is external has unavoidable cons. It incurs a general obligation for backwards compatibility re. serialized representations beyond simple backwards checkpoint compatibility.
-    * Naively, this approach also means unions get messy to deserialize, we lose the strict type enforcement that typestrings give us today, and there are open questions how lists should be handled, but these things could possibly be addressed.
+    * This approach also means fewer tools are available for simulator-agnostic code:
+      * simulator-agnistic union deserialization must choose between messy `try`/`catch` chain and simulator-dependent predicates like `is_integer`
+      * The type-strings we use today for strict type enforcement remains a simulator-dependent feature
+      * there are open questions on how lists should be handled
   * Love wants attributes to work through a simulator-agnostic `attr_value_t`-like interface. Think, crib the concept of JSON &mdash; specifically, a specification of primitive (bools, ints, strings, etc.) and composite values (lists, dicts) &mdash; and add type enforcement. The way this simulator-agnostic attribute type is mapped to simulator interfaces are simulator-specific and external.
     * This allows people to handle simulator-device interaction in very much the same way Simics allows today.
     * Serializable types are mapped to the simulator-agnostic attribute value type in an internal way.
