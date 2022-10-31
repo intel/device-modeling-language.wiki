@@ -1,6 +1,9 @@
 # Performance
 * C generation almost acceptable (faster vtable init left)
-* Python is slow. pypy plus static typing annotations, or reimplement parts in rust?
+* Python is slow. Some alternative paths for acceleration, need to pick one:
+  * pypy: Works already, limited wins, expensive startup. Can be accelerated by static type annotations? Compile server?
+  * cython: haven't looked into this, incremental steps
+  * reimplement parts in rust? Probably pays off iff we eventually re-implement large parts of dmlc in rust
 * Develop DML code generator practices for avoiding huge banks
   * Dynamic `register_view`
 * Offer hands-on help to SSM and PSG infra
@@ -21,6 +24,14 @@ Two options:
 * registers: compile-time overlap checks not possible, must allow mutually exclusive regs with overlap. Also need dynamic offsets (even sizes?).
 * dynamic register_view
   * two kinds of disabled registers: flexible instantiation-time config (overlapping, dynamic offset) visible in register_view; run-time toggle is a different use case, should not show up in register_view.
+* Peter's idea on "template classes"
+  * essentially: instead of producing `initialize_DEVNAME(void)` that is automatically called, produce `initialize_DEVNAME(const char *classname, int arg1, int arg2, ...)` and expose this function to Python, for anyone to call
+  * E.g., add compiler arg to define arglist of the initialize function, must be names of typed params in the device obj
+  * can't rely as much on global variables, e.g. vtable pointers
+  * Such params are inaccessible from indep methods, including shared indep methods (unless we employ unholy trickery like generating trampolines in run-time).
+  * probably need a new level of independence between indep and non-indep
+  * Alternative easier hack: static vars into separate C file, `--split-c-file`-style; parameterize by multiple static linking
+    * easier but costs mem
 
 # RAII
 Avoid the need for explicit allocation by supporting automatic destruction when variables go out of scope. Exact 
