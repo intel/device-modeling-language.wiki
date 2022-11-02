@@ -489,8 +489,8 @@ cannot access device instance in device independent context [EINDEPENDENTVIOL]</
 
 Expressions that depend on values stored in a device instance cannot be
 evaluated in contexts where the device instance is not available. This
-is within static contexts -- for example when initializing typed
-template parameters -- or within independent methods.
+is within static contexts &mdash; for example when initializing typed
+template parameters  &mdash; or within independent methods.
 </dd>
   <dt><b>
 
