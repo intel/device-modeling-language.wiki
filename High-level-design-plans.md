@@ -10,7 +10,10 @@
   * proactively?
 
 # Coroutines
-* hooks/channels
+Allows for conveniently writing asynchronous sequential logic, a better alternative to state machines
+* hooks/channels (`after` on hooks)
+* immediate after
+* scoping (e.g. local variable invalidation within async methods)
 
 # Conditional imports
 * may come with a larger loosening of order dependency rules for early evaluated expressions, i.e., early cross-obj param refs are ok if param dependency graph doesn't have cycles
