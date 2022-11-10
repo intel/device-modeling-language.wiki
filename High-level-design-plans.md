@@ -10,8 +10,8 @@
   * proactively?
 
 # Coroutines
-Allows for conveniently writing asynchronous sequential logic, a better alternative to state machines
-Fore more information, see [this paper](https://www.diva-portal.org/smash/get/diva2:1596867/FULLTEXT01.pdf)
+Allows for conveniently writing asynchronous sequential logic, a better alternative to state machines.
+For more information, see [this paper](https://www.diva-portal.org/smash/get/diva2:1596867/FULLTEXT01.pdf)
 * hooks/channels (`after` on hooks)
 * immediate after
 * scoping (e.g. local variable invalidation within async methods)
