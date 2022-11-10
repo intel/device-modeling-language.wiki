@@ -44,13 +44,6 @@ Avoid the need for explicit allocation by supporting automatic destruction when 
   * Unclear relation between RAII string type and `const char *` in type system; likely need implicit conversions.
 * vectors
 
-# Continuous flow of manageable hot potatoes
-* easy: hot potatoes form a heap, so `extract-min`.
-* harder to prioritize against longer-term tasks?
-
-# Cleanup runs
-* occasionally batch-fix easy issues, similar to doc-week?
-
 # Simulator Agnosticism
 * Attribute objects are oriented around the Simics-specific `attr_value_t` type. This presents the largest challenge so far for DML to become simulator agnostic, and must eventually be addressed. The DML team hasn't come to a consensus about what approach we should take.
   * Erik wants all attributes to work through a `serialized_t` type. Values of serializable DML types can be converted to and from this type via `serialize`/`deserialize` primitives. This means serialized representations of types are external and simulator-specific.
@@ -64,3 +57,10 @@ Avoid the need for explicit allocation by supporting automatic destruction when 
     * Serializable types are mapped to the simulator-agnostic attribute value type in an internal way.
     * The biggest question lies in how we design the simulator-agnostic type such that we can reasonably expect any simulator to be able to map it to its own interface. Love's opinion is to go the JSON route of keeping the primitive components of the attribute type specification simple, and then force implementations to deal with the specification as good as they can.
       * A related question is how type enforcement can be designed such that it can be mapped to the interface of any arbitrary simulator.
+
+# Continuous flow of manageable hot potatoes
+* easy: hot potatoes form a heap, so `extract-min`.
+* harder to prioritize against longer-term tasks?
+
+# Cleanup runs
+* occasionally batch-fix easy issues, similar to doc-week?
