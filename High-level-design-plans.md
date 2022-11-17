@@ -58,6 +58,11 @@ Avoid the need for explicit allocation by supporting automatic destruction when 
     * The biggest question lies in how we design the simulator-agnostic type such that we can reasonably expect any simulator to be able to map it to its own interface. Love's opinion is to go the JSON route of keeping the primitive components of the attribute type specification simple, and then force implementations to deal with the specification as good as they can.
       * A related question is how type enforcement can be designed such that it can be mapped to the interface of any arbitrary simulator.
 
+# dml-gdb
+Update to add proper awareness of newer DML constructs
+* Template hierarchy
+* Shared methods
+
 # Continuous flow of manageable hot potatoes
 * easy: hot potatoes form a heap, so `extract-min`.
 * harder to prioritize against longer-term tasks?
