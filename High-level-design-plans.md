@@ -70,3 +70,9 @@ Update to add proper awareness of newer DML constructs
 
 # Cleanup runs
 * occasionally batch-fix easy issues, similar to doc-week?
+
+# Language Server and Clients
+Being developed over at https://github.com/intel-innersource/applications.simulators.simics.base.dml-lang-server and https://github.com/intel-innersource/applications.simulators.simics.base.dml-vscode-client
+* How to properly synchronize changes in DML with the server?
+* Is there a way to unify the definition of the syntax between DMLC and the server
+* More client services (notably, emacs and potentially eclipse)
