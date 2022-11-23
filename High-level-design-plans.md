@@ -20,6 +20,7 @@ For more information, see [this paper](https://www.diva-portal.org/smash/get/div
 * may come with a larger loosening of order dependency rules for early evaluated expressions, i.e., early cross-obj param refs are ok if param dependency graph doesn't have cycles
 
 # Dynamic objects
+There are requests to dynamically (at initialization time) determine the device, bank, register and field definitions.
 Two options:
 1. Truly dynamic objects, e.g. instantiation-time config of array sizes
 2. Optionally hidden elements, e.g. disabled registers
