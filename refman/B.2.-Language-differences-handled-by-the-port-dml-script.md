@@ -238,16 +238,6 @@ If a method has no input arguments, the empty input parameter
 list `()` is now required in method declarations
 and `call`/`inline` statements.
 </dd>
-  <dt>PINT1</dt>
-  <dd>
-
-Integer types have different semantics in DML 1.2 and DML 1.4;
-the `int1` type in DML 1.2 is converted to `uint1` in DML 1.4
-because that is a better match for some common operations. In
-particular, if the value 1 is assigned to variables of these
-types, then the value of the variable becomes 1, whereas for
-`int1` in DML 1.4 the value is -1.
-</dd>
   <dt>PINVOKE</dt>
   <dd>
 
