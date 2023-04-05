@@ -1431,6 +1431,14 @@ Argument type mismatch in a log-statement format string.
 </dd>
   <dt><b>
 
+wrong type for initializer [EASTYPE]</b></dt>
+  <dd>
+
+The target of an initializer is incompatible with the type of the
+initializer.
+</dd>
+  <dt><b>
+
 wrong type for parameter ... in ... call [EPTYPE]</b></dt>
   <dd>
 
@@ -1444,13 +1452,5 @@ wrong type in ... parameter '...' when ... '...' [EARGT]</b></dt>
 
 The data type of the argument value given for the mentioned method
 parameter differs from the method definition.
-</dd>
-  <dt><b>
-
-wrong type in assignment [EASTYPE]</b></dt>
-  <dd>
-
-The target of an assignment can't store the value given in the
-source, because they are of different types.
 </dd>
 </dl>
