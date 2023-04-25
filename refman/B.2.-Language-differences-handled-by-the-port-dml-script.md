@@ -307,6 +307,27 @@ conditional code was indeed used. If using multiple runs of DMLC
 as input to the porting script, and a piece of code was used in
 some runs and unused in others, then no warning is shown.
 </dd>
+  <dt>POUTARGRETURN</dt>
+  <dd>
+
+An assignment to an output argument directly followed by a
+return statement is more concisely written as a single return
+statement, without an intermediate assignment. For instance,
+```
+dml 1.2;
+method four() -> (int x) {
+   x = 4;
+   return;
+}
+```
+can be expressed as:
+```
+dml 1.4;
+method four() -> (int) {
+   return 4;
+}
+```
+</dd>
   <dt>POVERRIDE</dt>
   <dd>
 
@@ -341,10 +362,10 @@ particular, `unimplemented` has been renamed to
 In methods with return values, return statements now take arguments:
 ```
 method m() -> (int, int) {
-return (1, 4);
+    return (1, 4);
 }
 method n() -> (int) {
-return 3;
+    return 3;
 }
 ```
 </dd>
@@ -358,7 +379,14 @@ method m() -> (int, int) {
 }
 ```
 
-See also PRETURNARGS.
+See also `PRETURNARGS`.
+</dd>
+  <dt>PRETVAL_END</dt>
+  <dd>
+
+Methods with output arguments must end with an explicit return
+statement in DML 1.4; in DML 1.2, the method would return whatever
+value the output argument had upon exit. See also `PRETVAL`.
 </dd>
   <dt>PSESSION</dt>
   <dd>
