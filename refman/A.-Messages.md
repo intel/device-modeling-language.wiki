@@ -250,6 +250,21 @@ object automatically referenced in another scope. This is the same
 as WUNUSED but only for known common errors and it will never be
 emitted if WUNUSED is enabled.
 </dd>
+  <dt><b>
+
+very suspect pointer-to-pointer cast: the new base type has incompatible representation. This could lead to your code getting mangled by the C compiler, with unpredictable results. [WPCAST]</b></dt>
+  <dd>
+
+A pointer is cast to a base type which has incompatible representation
+compared to the original. Accessing the pointed-to object via the new
+pointer type will almost certainly constitute undefined behavior.
+
+This warning is extremely limited in scope: don't rely on it to catch every
+bad pointer cast.
+
+To silence this warning, first cast the pointer to `void *`, then cast it
+to the desired type.
+</dd>
 </dl>
 
 
