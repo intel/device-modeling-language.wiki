@@ -68,7 +68,7 @@
  &lt;empty&gt; <br/><b>|</b> <i> template_stmts </i> <i> template_stmt </i> </dd>
 <dt><i>template_stmt</i> &rarr;</dt>
 <dd>
- <i> object_statement_or_typedparam </i> <br/><b>|</b> <b>shared</b> <i> method_qualifiers </i> <b>method</b> <i> shared_method </i> </dd>
+ <i> object_statement_or_typedparam </i> <br/><b>|</b> <b>shared</b> <i> method_qualifiers </i> <b>method</b> <i> shared_method </i> <br/><b>|</b> <b>shared</b> <i> hook_decl </i> </dd>
 <dt><i>method_qualifiers</i> &rarr;</dt>
 <dd>
  &lt;empty&gt; <br/><b>|</b> <b>independent</b> <br/><b>|</b> <b>independent</b> <b>startup</b> <br/><b>|</b> <b>independent</b> <b>startup</b> <b>memoized</b> </dd>
@@ -161,7 +161,7 @@
  <i> basetype </i> <i> cdecl2 </i> <br/><b>|</b> <b>const</b> <i> basetype </i> <i> cdecl2 </i> </dd>
 <dt><i>basetype</i> &rarr;</dt>
 <dd>
- <i> typeident </i> <br/><b>|</b> <i> struct </i> <br/><b>|</b> <i> layout </i> <br/><b>|</b> <i> bitfields </i> <br/><b>|</b> <i> typeof </i> <br/><b>|</b> <b>sequence</b> "<b>(</b>" <i> typeident </i> "<b>)</b>" </dd>
+ <i> typeident </i> <br/><b>|</b> <i> struct </i> <br/><b>|</b> <i> layout </i> <br/><b>|</b> <i> bitfields </i> <br/><b>|</b> <i> typeof </i> <br/><b>|</b> <b>sequence</b> "<b>(</b>" <i> typeident </i> "<b>)</b>" <br/><b>|</b> <b>hook</b> "<b>(</b>" <i> cdecl_list </i> "<b>)</b>" </dd>
 <dt><i>cdecl2</i> &rarr;</dt>
 <dd>
  <i> cdecl3 </i> <br/><b>|</b> <b>const</b> <i> cdecl2 </i> <br/><b>|</b> "<b>*</b>" <i> cdecl2 </i> <br/><b>|</b> <b>vect</b> <i> cdecl2 </i> </dd>
@@ -341,7 +341,16 @@
  &lt;empty&gt; <br/><b>|</b> <i> stmt_or_case_list </i> <i> stmt_or_case </i> </dd>
 <dt><i>statement_except_hashif</i> &rarr;</dt>
 <dd>
- <b>delete</b> <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>try</b> <i> statement </i> <b>catch</b> <i> statement </i> <br/><b>|</b> <b>after</b> <i> expression </i> <i>identifier</i> "<b>:</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>assert</b> <i> expression </i> "<b>;</b>" </dd>
+ <b>delete</b> <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>try</b> <i> statement </i> <b>catch</b> <i> statement </i> <br/><b>|</b> <b>after</b> <i> expression </i> <i>identifier</i> "<b>:</b>" <i> expression </i> "<b>;</b>" </dd>
+<dt><i>ident_list</i> &rarr;</dt>
+<dd>
+ &lt;empty&gt; <br/><b>|</b> <i> nonempty_ident_list </i> </dd>
+<dt><i>nonempty_ident_list</i> &rarr;</dt>
+<dd>
+ <i> ident </i> <br/><b>|</b> <i> nonempty_ident_list </i> "<b>,</b>" <i> ident </i> </dd>
+<dt><i>statement_except_hashif</i> &rarr;</dt>
+<dd>
+ <b>after</b> <i> expression </i> "<b>-&gt;</b>" "<b>(</b>" <i> ident_list </i> "<b>)</b>" "<b>:</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>after</b> <i> expression </i> "<b>-&gt;</b>" <i> ident </i> "<b>:</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>after</b> <i> expression </i> "<b>:</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>assert</b> <i> expression </i> "<b>;</b>" </dd>
 <dt><i>log_kind</i> &rarr;</dt>
 <dd>
  <i>identifier</i> <br/><b>|</b> <b>error</b> </dd>
@@ -393,6 +402,15 @@
 <dt><i>local</i> &rarr;</dt>
 <dd>
  <i> local_decl_kind </i> <i> cdecl </i> <br/><b>|</b> <b>saved</b> <i> cdecl </i> <br/><b>|</b> <i> local_decl_kind </i> <i> cdecl </i> "<b>=</b>" <i> initializer </i> <br/><b>|</b> <b>saved</b> <i> cdecl </i> "<b>=</b>" <i> initializer </i> <br/><b>|</b> <i> local_decl_kind </i> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" <br/><b>|</b> <b>saved</b> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" <br/><b>|</b> <i> local_decl_kind </i> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" "<b>=</b>" <i> initializer </i> <br/><b>|</b> <b>saved</b> "<b>(</b>" <i> cdecl_list_nonempty </i> "<b>)</b>" "<b>=</b>" <i> initializer </i> </dd>
+<dt><i>simple_array_list</i> &rarr;</dt>
+<dd>
+ &lt;empty&gt; <br/><b>|</b> <i> simple_array_list </i> "<b>[</b>" <i> expression </i> "<b>]</b>" </dd>
+<dt><i>hook_decl</i> &rarr;</dt>
+<dd>
+ <b>hook</b> "<b>(</b>" <i> cdecl_list </i> "<b>)</b>" <i> ident </i> <i> simple_array_list </i> "<b>;</b>" </dd>
+<dt><i>object</i> &rarr;</dt>
+<dd>
+ <i> hook_decl </i> </dd>
 <dt><i>objident_list</i> &rarr;</dt>
 <dd>
  <i> objident </i> <br/><b>|</b> <i> objident_list </i> "<b>,</b>" <i> objident </i> </dd>

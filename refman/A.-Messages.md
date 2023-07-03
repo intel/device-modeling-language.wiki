@@ -306,6 +306,24 @@ Attempt to access a nonexisting member of a compound data structure.
 </dd>
   <dt><b>
 
+'...' is a message component parameter, and can only be used as a direct argument to the callback method of the after statement [EAFTERMSGCOMPPARAM]</b></dt>
+  <dd>
+
+Message component parameters bound by a hook-bound after statement can
+only be used as direct arguments to the specified callback method, and
+cannot be used in arbitrary expressions.
+</dd>
+  <dt><b>
+
+'...' is a not a valid message component type for a hook, as it is or contains some ... [EHOOKTYPE]</b></dt>
+  <dd>
+
+There are some minor restrictions to a hook's message component
+types. Anonymous structs and arrays of variable/unknown size are not
+supported.
+</dd>
+  <dt><b>
+
 '.len' cannot be used with variable-length arrays [EVLALEN]</b></dt>
   <dd>
 
@@ -731,12 +749,34 @@ The bit width must be identical across the elements of a field array.
 </dd>
   <dt><b>
 
-illegal 'after' call to '...': ... [EAFTER]</b></dt>
+illegal 'after' statement bound to hook '...': hook has <i>N</i> message components, but <i>N</i> message component parameters are given [EAFTERHOOK]</b></dt>
   <dd>
 
-An illegal `after (..) call ..` was made.  A method called this way
-may only have serializable input parameters, and may not have any output
-parameters.
+An illegal hook-bound `after` statement was specified.
+The number of message component parameters must be equal to the number of
+message components of the hook.
+</dd>
+  <dt><b>
+
+illegal 'after' statement... with callback '....send_now': every message component of '...' ...must be of serializable type... [EAFTERSENDNOW]</b></dt>
+  <dd>
+
+An illegal `after` statement was specified where the callback is `send_now`
+of a hook. Every message component type of the hook must be serializable
+(unless that component is provided through a message component parameter
+of the `after` statement, if the `after` statement is attaching the
+callback to another hook.)
+</dd>
+  <dt><b>
+
+illegal 'after' statement... with callback method '...': ... [EAFTER]</b></dt>
+  <dd>
+
+An illegal `after` statement was specified. The method callback specified
+may not have any output parameters/return values, and every input parameter
+must be of serializable type (except input parameters that receive a
+message component, if the `after` statement is attaching the callback to a
+hook.)
 </dd>
   <dt><b>
 
