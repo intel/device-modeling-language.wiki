@@ -1,0 +1,6 @@
+This page discusses various items that we are considering for deprecation/change in semantics with Simics API version 7. This list is not final, and will be continuously updated.
+
+* Proxy attributes -- Generated attributes that act as synonyms for backwards-compatibility. `device.bank.b.attr` has the proxy attribute `device.b_attr`. These will not be generated with API version 7.
+* Backwards checkpoint compatibility -- `dmllib.h` contains plenty of convoluted logic to handle old representations of various checkpointed state, such as events posted by after. Such logic should guarded by the Simics API version -- and not be applied with API version 7.
+* `--strict-int` and `--strict-dml12` -- always enabled with API version 7 (matters only for DML 1.2)
+* `connect` objects: remove support for port interfaces, changing the allowed representation from `o|[os]`/`o|[os]|n` to `o`/`o|n`. This has a bunch of complicated issues attached to it that makes its deprecation in API version 7 still an open question.
