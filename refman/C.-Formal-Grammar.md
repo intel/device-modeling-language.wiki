@@ -350,7 +350,7 @@
  <i> ident </i> <br/><b>|</b> <i> nonempty_ident_list </i> "<b>,</b>" <i> ident </i> </dd>
 <dt><i>statement_except_hashif</i> &rarr;</dt>
 <dd>
- <b>after</b> <i> expression </i> "<b>-&gt;</b>" "<b>(</b>" <i> ident_list </i> "<b>)</b>" "<b>:</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>after</b> <i> expression </i> "<b>-&gt;</b>" <i> ident </i> "<b>:</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>after</b> <i> expression </i> "<b>:</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>assert</b> <i> expression </i> "<b>;</b>" </dd>
+ <b>after</b> <i> expression </i> "<b>-&gt;</b>" "<b>(</b>" <i> ident_list </i> "<b>)</b>" "<b>:</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>after</b> <i> expression </i> "<b>-&gt;</b>" <i> ident </i> "<b>:</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>after</b> <i> expression </i> "<b>:</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>after</b> "<b>:</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>assert</b> <i> expression </i> "<b>;</b>" </dd>
 <dt><i>log_kind</i> &rarr;</dt>
 <dd>
  <i>identifier</i> <br/><b>|</b> <b>error</b> </dd>

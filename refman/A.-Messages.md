@@ -36,6 +36,35 @@ first and subsequent levels are the same.
 </dd>
   <dt><b>
 
+***INCREDIBLY UNSAFE*** use of immediate 'after' statement: the callback argument '...' is a pointer to stack-allocated data! [WIMMAFTER]</b></dt>
+  <dd>
+
+An immediate `after` statement was specified where some argument to the
+callback is a pointer to some stack-allocated data &mdash; i.e. a pointer
+to data stored within a local variable. That data is guaranteed to be
+invalid by the point the callback is called, which presents an enormous
+security risk!
+</dd>
+  <dt><b>
+
+***INCREDIBLY UNSAFE*** use of the 'send' operation of a hook: the message component '...' is a pointer to stack-allocated data! [WHOOKSEND]</b></dt>
+  <dd>
+
+The `send` operation of a hook was called, and some provided message
+component is a pointer to some stack-allocated data &mdash; i.e. a pointer
+to data stored within a local variable. That data is guaranteed to be
+invalid by the point the message is sent, which presents an enormous
+security risk!
+
+If you must use pointers to stack-allocated data, then `send_now` should
+be used instead of `send`. If you want the message to be delayed to avoid
+ordering bugs, create a method which wraps the `send_now` call together
+with the declarations of the local variable(s) which you need pointers to,
+and then use immediate after (`after: m(...)`) to delay the call to that
+method.
+</dd>
+  <dt><b>
+
 Comparing negative constant to unsigned integer has a constant result [WNEGCONSTCOMP]</b></dt>
   <dd>
 
@@ -375,6 +404,15 @@ Instantiating template ... requires abstract ... ... to be implemented [EABSTEMP
 
 If a template has any abstract methods or parameters, they must all be
 implemented when instantiating the template.
+</dd>
+  <dt><b>
+
+Too many loggroup declarations. A maximum of 63 log groups (61 excluding builtins) may be declared per device. [ELOGGROUPS]</b></dt>
+  <dd>
+
+Too many log groups were declared. A device may have a maximum of 63
+`loggroup` declarations (61 excluding the built-in `Register_Read` and
+`Register_Write` loggroups).
 </dd>
   <dt><b>
 
@@ -773,10 +811,9 @@ illegal 'after' statement... with callback method '...': ... [EAFTER]</b></dt>
   <dd>
 
 An illegal `after` statement was specified. The method callback specified
-may not have any output parameters/return values, and every input parameter
-must be of serializable type (except input parameters that receive a
-message component, if the `after` statement is attaching the callback to a
-hook.)
+may not have any output parameters/return values. If the after is with a
+time delay or bound to a hook, every input parameter must be of serializable
+type (unless that input parameter receives a message component of a hook).
 </dd>
   <dt><b>
 
