@@ -144,6 +144,36 @@ the method `set` in a field has no effect unless the
 </dd>
   <dt><b>
 
+log statement with likely misspecified log level(s) and log groups: ... [WLOGMIXUP]</b></dt>
+  <dd>
+
+A specified log level of a `log` looks as though you meant to specify the
+log groups instead, and/or vice versa. For example:
+```
+// Log group used as log level, when the intention is instead to
+// specify log groups and implicitly use log level 1
+log spec_viol, some_log_group: ...;
+
+// Log groups and log level mistakenly specified in reverse order
+log info, (some_log_group | another_log_group), 2: ...;
+
+// Log level used as log groups, when the intention is instead to
+// specify the subsequent log level
+log info, 2, 3: ...;
+```
+If you want to specify log groups, make sure to (explicitly) specify the
+log level beforehand. If you want to specify the subsequent log level, use
+`then` syntax.
+```
+log spec_viol, 1, some_log_group: ...;
+log info, 2, (some_log_group | another_log_group): ...;
+log info, 2 then 3: ...;
+```
+
+This warning is only enabled by default with Simics API version 7 or above.
+</dd>
+  <dt><b>
+
 negative register offset: <i>N</i> [WNEGOFFS]</b></dt>
   <dd>
 
