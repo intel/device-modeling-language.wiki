@@ -82,7 +82,7 @@ the `goto` statement separately.
   <dd>
 
 When using `inline` to inline a method in a DML 1.2 device,
-constant parameters passed in typed arguments are inlined as
+constant arguments passed in typed parameters are inlined as
 constants when this feature is enabled. This can improve
 compilation time in some cases, but has some unintuitive semantic
 implications.
@@ -216,5 +216,16 @@ are created as proxies to the interfaces on the respective port
 objects. Such proxies are not created for all banks and ports;
 e.g., banks inside groups were not allowed in Simics 5, so such
 banks do not need proxies for backward compatibility.
+</dd>
+  <dt>shared_logs_on_device</dt>
+  <dd>
+
+This compatibility feature changes the semantics of log statements
+inside shared methods so that they always log on the device object, instead
+of the nearest enclosing configuration object like with non-shared methods.
+This behaviour was a bug present since the very introduction of shared
+methods, which has lead to plenty of script code having become reliant
+on it, especially in regards to how banks log. This feature preserves the
+bugged behaviour.
 </dd>
 </dl>
