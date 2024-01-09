@@ -1,9 +1,9 @@
 <!--
-  © 2021-2023 Intel Corporation
+  © 2021-2024 Intel Corporation
   SPDX-License-Identifier: MPL-2.0
 -->
 
-This is the reference manual of DML 1.4, as of Simics 6.0.183, converted to GitHub markdown.
+This is the reference manual of DML 1.4, as of Simics 6.0.184, converted to GitHub markdown.
 ## [1. Introduction](1.-Introduction)
 ## [2. The DML compiler](2.-The-DML-compiler)
 ## [3. Device Modeling Language, version 1.4](3.-Device-Modeling-Language,-version-1.4)
