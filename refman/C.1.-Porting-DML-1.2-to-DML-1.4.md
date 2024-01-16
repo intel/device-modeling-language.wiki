@@ -1,5 +1,5 @@
 <!--
-  © 2021-2024 Intel Corporation
+  © 2024 Intel Corporation
   SPDX-License-Identifier: MPL-2.0
 -->
 When porting a DML 1.2 file to DML 1.4, most differences can be taken
