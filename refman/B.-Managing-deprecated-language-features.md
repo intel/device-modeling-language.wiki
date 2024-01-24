@@ -2,6 +2,9 @@
   © 2024 Intel Corporation
   SPDX-License-Identifier: MPL-2.0
 -->
+
+# Managing deprecated language features
+
 As the DML language evolves, we sometimes need to change the language in
 incompatible ways, which requires DML users to migrate their code. This
 appendix describes the mechanisms we provide to make this migration process
@@ -67,7 +70,30 @@ DML program may use to check whether the feature is available. The parameter's
 name is the tag name preceded by `_compat_`.
 
 ## List of deprecated features
-### Features available up to --simics-api=7
+
+### Features available up to --simics-api=5
+<dl>
+  <dt>dml12_not</dt>
+  <dd>
+
+DML 1.2-specific: the operand of the `!` operator is not
+type-checked; in particular, negation expressions on the form
+`!$reg`, where `reg` is a register, are permitted
+</dd>
+  <dt>port_obj_param</dt>
+  <dd>
+
+This compatibility feature changes the value of the `obj`
+parameter in `bank` and `port` objects: Before Simics 6 there were
+no dedicated port objects, so this parameter did not exist and if
+you wrote `obj` inside a bank, this would resolve to
+`dev.obj`. This feature preserves this legacy behaviour by making
+the `obj` parameter of banks and ports resolves to `dev.obj`
+rather than the port object.
+</dd>
+</dl>
+
+### Features available up to --simics-api=6
 <dl>
   <dt>dml12_goto</dt>
   <dd>
@@ -166,13 +192,6 @@ DML 1.4. When this feature is enabled, DML 1.2 will permit the following:
   scope) and a top-level symbol (non-`$` scope, e.g. `extern`,
   `constant` or `loggroup`)
 </dd>
-  <dt>dml12_not</dt>
-  <dd>
-
-DML 1.2-specific: the operand of the `!` operator is not
-type-checked; in particular, negation expressions on the form
-`!$reg`, where `reg` is a register, are permitted
-</dd>
   <dt>io_memory</dt>
   <dd>
 
@@ -182,17 +201,21 @@ enabled, the top-level parameter `use_io_memory` defaults to
 `true`, causing `bank` objects to implement `io_memory` instead of
 `transaction` by default.
 </dd>
-  <dt>port_obj_param</dt>
+  <dt>shared_logs_on_device</dt>
   <dd>
 
-This compatibility feature changes the value of the `obj`
-parameter in `bank` and `port` objects: Before Simics 6 there were
-no dedicated port objects, so this parameter did not exist and if
-you wrote `obj` inside a bank, this would resolve to
-`dev.obj`. This feature preserves this legacy behaviour by making
-the `obj` parameter of banks and ports resolves to `dev.obj`
-rather than the port object.
+This compatibility feature changes the semantics of log statements
+inside shared methods so that they always log on the device object, instead
+of the nearest enclosing configuration object like with non-shared methods.
+This behaviour was a bug present since the very introduction of shared
+methods, which has lead to plenty of script code having become reliant
+on it, especially in regards to how banks log. This feature preserves the
+bugged behaviour.
 </dd>
+</dl>
+
+### Features available up to --simics-api=7
+<dl>
   <dt>port_proxy_attrs</dt>
   <dd>
 
@@ -216,16 +239,5 @@ are created as proxies to the interfaces on the respective port
 objects. Such proxies are not created for all banks and ports;
 e.g., banks inside groups were not allowed in Simics 5, so such
 banks do not need proxies for backward compatibility.
-</dd>
-  <dt>shared_logs_on_device</dt>
-  <dd>
-
-This compatibility feature changes the semantics of log statements
-inside shared methods so that they always log on the device object, instead
-of the nearest enclosing configuration object like with non-shared methods.
-This behaviour was a bug present since the very introduction of shared
-methods, which has lead to plenty of script code having become reliant
-on it, especially in regards to how banks log. This feature preserves the
-bugged behaviour.
 </dd>
 </dl>
