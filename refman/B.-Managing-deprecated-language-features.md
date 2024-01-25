@@ -71,29 +71,37 @@ name is the tag name preceded by `_compat_`.
 
 ## List of deprecated features
 
-### Features available up to --simics-api=5
+### Features available up to --simics-api=7
+These features are removed when moving a Simics module from API version 7 to 8.
 <dl>
-  <dt>dml12_not</dt>
+  <dt>port_proxy_attrs</dt>
   <dd>
 
-DML 1.2-specific: the operand of the `!` operator is not
-type-checked; in particular, negation expressions on the form
-`!$reg`, where `reg` is a register, are permitted
+In Simics 5, configuration attributes for `connect`,
+`attribute` and `register` objects inside banks and ports were
+registered on the device object, named like
+<code><em>bankname</em>\_<em>attrname</em></code>. Such proxy
+attributes are only created When this feature is enabled.
+Proxy attributes are not created for all banks and ports, in the
+same manner as documented in the `port_proxy_ifaces` feature.
 </dd>
-  <dt>port_obj_param</dt>
+  <dt>port_proxy_ifaces</dt>
   <dd>
 
-This compatibility feature changes the value of the `obj`
-parameter in `bank` and `port` objects: Before Simics 6 there were
-no dedicated port objects, so this parameter did not exist and if
-you wrote `obj` inside a bank, this would resolve to
-`dev.obj`. This feature preserves this legacy behaviour by making
-the `obj` parameter of banks and ports resolves to `dev.obj`
-rather than the port object.
+Version 5 and earlier of Simics relied on interface ports (as
+registered by the `SIM_register_port_interface` API function) for
+exposing the interfaces of ports and banks. In newer versions of
+Simics, interfaces are instead exposed on separate configuration
+objects.  When this feature is enabled, old-style interface ports
+are created as proxies to the interfaces on the respective port
+objects. Such proxies are not created for all banks and ports;
+e.g., banks inside groups were not allowed in Simics 5, so such
+banks do not need proxies for backward compatibility.
 </dd>
 </dl>
 
 ### Features available up to --simics-api=6
+These features are removed when moving a Simics module from API version 6 to 7.
 <dl>
   <dt>dml12_goto</dt>
   <dd>
@@ -214,30 +222,25 @@ bugged behaviour.
 </dd>
 </dl>
 
-### Features available up to --simics-api=7
+### Features available up to --simics-api=5
+These features are removed when moving a Simics module from API version 5 to 6.
 <dl>
-  <dt>port_proxy_attrs</dt>
+  <dt>dml12_not</dt>
   <dd>
 
-In Simics 5, configuration attributes for `connect`,
-`attribute` and `register` objects inside banks and ports were
-registered on the device object, named like
-<code><em>bankname</em>\_<em>attrname</em></code>. Such proxy
-attributes are only created When this feature is enabled.
-Proxy attributes are not created for all banks and ports, in the
-same manner as documented in the `port_proxy_ifaces` feature.
+DML 1.2-specific: the operand of the `!` operator is not
+type-checked; in particular, negation expressions on the form
+`!$reg`, where `reg` is a register, are permitted
 </dd>
-  <dt>port_proxy_ifaces</dt>
+  <dt>port_obj_param</dt>
   <dd>
 
-Version 5 and earlier of Simics relied on interface ports (as
-registered by the `SIM_register_port_interface` API function) for
-exposing the interfaces of ports and banks. In newer versions of
-Simics, interfaces are instead exposed on separate configuration
-objects.  When this feature is enabled, old-style interface ports
-are created as proxies to the interfaces on the respective port
-objects. Such proxies are not created for all banks and ports;
-e.g., banks inside groups were not allowed in Simics 5, so such
-banks do not need proxies for backward compatibility.
+This compatibility feature changes the value of the `obj`
+parameter in `bank` and `port` objects: Before Simics 6 there were
+no dedicated port objects, so this parameter did not exist and if
+you wrote `obj` inside a bank, this would resolve to
+`dev.obj`. This feature preserves this legacy behaviour by making
+the `obj` parameter of banks and ports resolves to `dev.obj`
+rather than the port object.
 </dd>
 </dl>
