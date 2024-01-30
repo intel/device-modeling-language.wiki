@@ -170,7 +170,8 @@ log info, 2, (some_log_group | another_log_group): ...;
 log info, 2 then 3: ...;
 ```
 
-This warning is only enabled by default with Simics API version 7 or above.
+This warning is only enabled by default with Simics API version 7 or above
+(due to the compatibility feature `suppress_WLOGMIXUP`.)
 </dd>
   <dt><b>
 
