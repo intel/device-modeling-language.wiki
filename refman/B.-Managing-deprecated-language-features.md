@@ -237,6 +237,25 @@ all.
 
 ### Features available up to --simics-api=7
 <dl>
+  <dt>function_in_extern_struct</dt>
+  <dd>
+
+This compatibility feature enables a traditionally allowed syntax for
+function pointer members of `extern typedef struct` declarations, where
+the `*` is omitted in the pointer type. When disabling this feature,
+any declarations on this form:
+```
+extern typedef struct {
+    void m(conf_object_t *);
+} my_interface_t;
+```
+need to be changed to the standard C form:
+```
+extern typedef struct {
+    void (*m)(conf_object_t *);
+} my_interface_t;
+```
+</dd>
   <dt>port_proxy_attrs</dt>
   <dd>
 

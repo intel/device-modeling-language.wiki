@@ -438,6 +438,14 @@ implemented when instantiating the template.
 </dd>
   <dt><b>
 
+The interface struct member ... is not a function pointer [EIMPLMEMBER]</b></dt>
+  <dd>
+
+A method in an `implement` object corresponds to a struct member
+that isn't a function pointer
+</dd>
+  <dt><b>
+
 Too many loggroup declarations. A maximum of 63 log groups (61 excluding builtins) may be declared per device. [ELOGGROUPS]</b></dt>
   <dd>
 
@@ -742,6 +750,13 @@ be a unique definition that overrides all other definitions.
 </dd>
   <dt><b>
 
+const qualified function type [ECONSTFUN]</b></dt>
+  <dd>
+
+A function type cannot be `const` qualified;
+</dd>
+  <dt><b>
+
 const qualifier discarded [EDISCONST]</b></dt>
   <dd>
 
@@ -946,6 +961,14 @@ The specified register size is not allowed. Possible values are 1-8.
 </dd>
   <dt><b>
 
+illegal type: array of functions [EFUNARRAY]</b></dt>
+  <dd>
+
+It is illegal to express an array type where the base type is a
+function type.
+</dd>
+  <dt><b>
+
 illegal use of void type [EVOID]</b></dt>
   <dd>
 
@@ -1002,7 +1025,7 @@ The expression does not produce a proper value.
 invalid log type: '...' [ELTYPE]</b></dt>
   <dd>
 
-Log-statement type must be one of `info`, `error`,
+Log-statement type must be one of `info`, `warning`, `error`,
 `spec_viol`, and `unimpl`.
 </dd>
   <dt><b>
@@ -1311,6 +1334,13 @@ struct declaration not allowed in a ... [EANONSTRUCT]</b></dt>
 Declarations of new structs are not permitted in certain contexts,
 such as method arguments, `new` expressions,
 `sizeoftype` expressions and `cast` expressions.
+</dd>
+  <dt><b>
+
+struct member is a function [EFUNSTRUCT]</b></dt>
+  <dd>
+
+A member of a struct cannot have a function type.
 </dd>
   <dt><b>
 
