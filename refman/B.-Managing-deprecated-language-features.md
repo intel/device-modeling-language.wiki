@@ -68,6 +68,28 @@ name is the tag name preceded by `_compat_`.
 
 ## List of deprecated features
 
+### Features available up to --simics-api=5
+<dl>
+  <dt>dml12_not</dt>
+  <dd>
+
+DML 1.2-specific: the operand of the `!` operator is not
+type-checked; in particular, negation expressions on the form
+`!$reg`, where `reg` is a register, are permitted
+</dd>
+  <dt>port_obj_param</dt>
+  <dd>
+
+This compatibility feature changes the value of the `obj`
+parameter in `bank` and `port` objects: Before Simics 6 there were
+no dedicated port objects, so this parameter did not exist and if
+you wrote `obj` inside a bank, this would resolve to
+`dev.obj`. This feature preserves this legacy behaviour by making
+the `obj` parameter of banks and ports resolves to `dev.obj`
+rather than the port object.
+</dd>
+</dl>
+
 ### Features available up to --simics-api=6
 <dl>
   <dt>dml12_goto</dt>
@@ -233,6 +255,15 @@ extern typedef struct {
     void (*m)(conf_object_t *);
 } my_interface_t;
 ```
+</dd>
+  <dt>optional_version_statement</dt>
+  <dd>
+
+When this compatibility feature is enabled, the version
+specification statement (`dml 1.4;`) statement at the start of
+each file is optional (but the compiler warns if it is
+omitted). Also, `dml 1.3;` is permitted as a deprecated alias for
+`dml 1.4;`, with a warning.
 </dd>
   <dt>port_proxy_attrs</dt>
   <dd>

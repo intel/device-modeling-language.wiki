@@ -130,7 +130,7 @@ means that the checkpoint cannot be safely read back.
 file has no version tag, assuming version 1.2 [WNOVER]</b></dt>
   <dd>
 
-A DML file must start with a version statement, such as `dml 1.2;`
+A DML file must start with a version statement, such as `dml 1.4;`
 </dd>
   <dt><b>
 
