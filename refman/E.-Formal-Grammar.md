@@ -5,7 +5,13 @@
 <dl>
 <dt><i>dml</i> &rarr;</dt>
 <dd>
- <b>device</b> <i> objident </i> "<b>;</b>" <i> maybe_bitorder </i> <i> device_statements </i> <br/><b>|</b> <i> maybe_bitorder </i> <i> device_statements </i> </dd>
+ <i> maybe_provisional </i> <i> maybe_device </i> <i> maybe_bitorder </i> <i> device_statements </i> </dd>
+<dt><i>maybe_provisional</i> &rarr;</dt>
+<dd>
+ <b>provisional</b> <i> ident_list </i> "<b>;</b>" <br/><b>|</b> &lt;empty&gt; </dd>
+<dt><i>maybe_device</i> &rarr;</dt>
+<dd>
+ <b>device</b> <i> objident </i> "<b>;</b>" <br/><b>|</b> &lt;empty&gt; </dd>
 <dt><i>maybe_bitorder</i> &rarr;</dt>
 <dd>
  &lt;empty&gt; <br/><b>|</b> <b>bitorder</b> <i> ident </i> "<b>;</b>" </dd>
@@ -14,7 +20,10 @@
  <i> device_statements </i> <i> device_statement </i> <br/><b>|</b> &lt;empty&gt; </dd>
 <dt><i>device_statement</i> &rarr;</dt>
 <dd>
- <i> toplevel </i> <br/><b>|</b> <i> object </i> <br/><b>|</b> <i> parameter </i> <br/><b>|</b> <i> method </i> <br/><b>|</b> <i> bad_shared_method </i> <br/><b>|</b> <i> istemplate </i> "<b>;</b>" <br/><b>|</b> <i> toplevel_if </i> <br/><b>|</b> <i> error_stmt </i> <br/><b>|</b> <i> in_each </i> </dd>
+ <i> toplevel </i> <br/><b>|</b> <i> object </i> <br/><b>|</b> <i> toplevel_param </i> <br/><b>|</b> <i> method </i> <br/><b>|</b> <i> bad_shared_method </i> <br/><b>|</b> <i> istemplate </i> "<b>;</b>" <br/><b>|</b> <i> toplevel_if </i> <br/><b>|</b> <i> error_stmt </i> <br/><b>|</b> <i> in_each </i> </dd>
+<dt><i>toplevel_param</i> &rarr;</dt>
+<dd>
+ <i> param </i> </dd>
 <dt><i>toplevel_if</i> &rarr;</dt>
 <dd>
  <i> hashif </i> "<b>(</b>" <i> expression </i> "<b>)</b>" "<b>{</b>" <i> device_statements </i> "<b>}</b>" <i> toplevel_else </i> </dd>
@@ -75,9 +84,6 @@
 <dt><i>shared_method</i> &rarr;</dt>
 <dd>
  <i> ident </i> <i> method_params_typed </i> "<b>;</b>" <br/><b>|</b> <i> ident </i> <i> method_params_typed </i> <b>default</b> <i> compound_statement </i> <br/><b>|</b> <i> ident </i> <i> method_params_typed </i> <i> compound_statement </i> </dd>
-<dt><i>param_</i> &rarr;</dt>
-<dd>
- <b>param</b> </dd>
 <dt><i>toplevel</i> &rarr;</dt>
 <dd>
  <b>template</b> <i> objident </i> <i> maybe_istemplate </i> "<b>{</b>" <i> template_stmts </i> "<b>}</b>" <br/><b>|</b> <b>header</b> "<b>%{ ... %}</b>" <br/><b>|</b> <b>footer</b> "<b>%{ ... %}</b>" <br/><b>|</b> <b>_header</b> "<b>%{ ... %}</b>" <br/><b>|</b> <b>loggroup</b> <i> ident </i> "<b>;</b>" <br/><b>|</b> <b>constant</b> <i> ident </i> "<b>=</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>extern</b> <i> cdecl </i> "<b>;</b>" <br/><b>|</b> <b>typedef</b> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <b>extern</b> <b>typedef</b> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <b>import</b> <i> utf8_sconst </i> "<b>;</b>" </dd>
@@ -101,7 +107,7 @@
  <b>export</b> <i> expression </i> <b>as</b> <i> expression </i> "<b>;</b>" </dd>
 <dt><i>object_statement_or_typedparam</i> &rarr;</dt>
 <dd>
- <i> object </i> <br/><b>|</b> <i> parameter </i> <br/><b>|</b> <i> method </i> <br/><b>|</b> <i> istemplate </i> "<b>;</b>" <br/><b>|</b> <i> object_if </i> <br/><b>|</b> <i> error_stmt </i> <br/><b>|</b> <i> in_each </i> </dd>
+ <i> object </i> <br/><b>|</b> <i> param </i> <br/><b>|</b> <i> method </i> <br/><b>|</b> <i> istemplate </i> "<b>;</b>" <br/><b>|</b> <i> object_if </i> <br/><b>|</b> <i> error_stmt </i> <br/><b>|</b> <i> in_each </i> </dd>
 <dt><i>in_each</i> &rarr;</dt>
 <dd>
  <b>in</b> <b>each</b> <i> istemplate_list </i> "<b>{</b>" <i> object_statements </i> "<b>}</b>" </dd>
@@ -117,12 +123,12 @@
 <dt><i>object_else</i> &rarr;</dt>
 <dd>
  &lt;empty&gt; <br/><b>|</b> <i> hashelse </i> "<b>{</b>" <i> object_statements </i> "<b>}</b>" <br/><b>|</b> <i> hashelse </i> <i> object_if </i> </dd>
-<dt><i>parameter</i> &rarr;</dt>
+<dt><i>param</i> &rarr;</dt>
 <dd>
- <i> param_ </i> <i> objident </i> <i> paramspec </i> <br/><b>|</b> <i> param_ </i> <i> objident </i> "<b>:</b>" <i> ctypedecl </i> "<b>;</b>" </dd>
+ <b>param</b> <i> objident </i> <i> paramspec </i> <br/><b>|</b> <b>param</b> <i> objident </i> <b>auto</b> "<b>;</b>" <br/><b>|</b> <b>param</b> <i> objident </i> "<b>:</b>" <i> paramspec </i> <br/><b>|</b> <b>param</b> <i> objident </i> "<b>:</b>" <i> ctypedecl </i> <i> paramspec </i> </dd>
 <dt><i>paramspec</i> &rarr;</dt>
 <dd>
- "<b>;</b>" <br/><b>|</b> "<b>=</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>default</b> <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>auto</b> "<b>;</b>" </dd>
+ "<b>;</b>" <br/><b>|</b> "<b>=</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>default</b> <i> expression </i> "<b>;</b>" </dd>
 <dt><i>method_outparams</i> &rarr;</dt>
 <dd>
  &lt;empty&gt; <br/><b>|</b> "<b>-&gt;</b>" "<b>(</b>" <i> cdecl_list </i> "<b>)</b>" </dd>
@@ -419,5 +425,5 @@
  <i> ident </i> <br/><b>|</b> <b>register</b> </dd>
 <dt><i>ident</i> &rarr;</dt>
 <dd>
- <b>attribute</b> <br/><b>|</b> <b>bank</b> <br/><b>|</b> <b>bitorder</b> <br/><b>|</b> <b>connect</b> <br/><b>|</b> <b>constant</b> <br/><b>|</b> <b>data</b> <br/><b>|</b> <b>device</b> <br/><b>|</b> <b>event</b> <br/><b>|</b> <b>field</b> <br/><b>|</b> <b>footer</b> <br/><b>|</b> <b>group</b> <br/><b>|</b> <b>header</b> <br/><b>|</b> <b>implement</b> <br/><b>|</b> <b>import</b> <br/><b>|</b> <b>interface</b> <br/><b>|</b> <b>loggroup</b> <br/><b>|</b> <b>method</b> <br/><b>|</b> <b>port</b> <br/><b>|</b> <b>size</b> <br/><b>|</b> <b>subdevice</b> <br/><b>|</b> <b>nothrow</b> <br/><b>|</b> <b>then</b> <br/><b>|</b> <b>throws</b> <br/><b>|</b> <b>_header</b> <br/><b>|</b> <b>param</b> <br/><b>|</b> <b>saved</b> <br/><b>|</b> <b>independent</b> <br/><b>|</b> <b>startup</b> <br/><b>|</b> <b>memoized</b> <br/><b>|</b> <i>identifier</i> <br/><b>|</b> <b>class</b> <br/><b>|</b> <b>enum</b> <br/><b>|</b> <b>namespace</b> <br/><b>|</b> <b>private</b> <br/><b>|</b> <b>protected</b> <br/><b>|</b> <b>public</b> <br/><b>|</b> <b>restrict</b> <br/><b>|</b> <b>union</b> <br/><b>|</b> <b>using</b> <br/><b>|</b> <b>virtual</b> <br/><b>|</b> <b>volatile</b> <br/><b>|</b> <b>call</b> <br/><b>|</b> <b>auto</b> <br/><b>|</b> <b>static</b> <br/><b>|</b> <b>select</b> <br/><b>|</b> <b>async</b> <br/><b>|</b> <b>await</b> <br/><b>|</b> <b>with</b> </dd>
+ <b>attribute</b> <br/><b>|</b> <b>bank</b> <br/><b>|</b> <b>bitorder</b> <br/><b>|</b> <b>connect</b> <br/><b>|</b> <b>constant</b> <br/><b>|</b> <b>data</b> <br/><b>|</b> <b>device</b> <br/><b>|</b> <b>event</b> <br/><b>|</b> <b>field</b> <br/><b>|</b> <b>footer</b> <br/><b>|</b> <b>group</b> <br/><b>|</b> <b>header</b> <br/><b>|</b> <b>implement</b> <br/><b>|</b> <b>import</b> <br/><b>|</b> <b>interface</b> <br/><b>|</b> <b>loggroup</b> <br/><b>|</b> <b>method</b> <br/><b>|</b> <b>port</b> <br/><b>|</b> <b>size</b> <br/><b>|</b> <b>subdevice</b> <br/><b>|</b> <b>nothrow</b> <br/><b>|</b> <b>then</b> <br/><b>|</b> <b>throws</b> <br/><b>|</b> <b>_header</b> <br/><b>|</b> <b>provisional</b> <br/><b>|</b> <b>param</b> <br/><b>|</b> <b>saved</b> <br/><b>|</b> <b>independent</b> <br/><b>|</b> <b>startup</b> <br/><b>|</b> <b>memoized</b> <br/><b>|</b> <i>identifier</i> <br/><b>|</b> <b>class</b> <br/><b>|</b> <b>enum</b> <br/><b>|</b> <b>namespace</b> <br/><b>|</b> <b>private</b> <br/><b>|</b> <b>protected</b> <br/><b>|</b> <b>public</b> <br/><b>|</b> <b>restrict</b> <br/><b>|</b> <b>union</b> <br/><b>|</b> <b>using</b> <br/><b>|</b> <b>virtual</b> <br/><b>|</b> <b>volatile</b> <br/><b>|</b> <b>call</b> <br/><b>|</b> <b>auto</b> <br/><b>|</b> <b>static</b> <br/><b>|</b> <b>select</b> <br/><b>|</b> <b>async</b> <br/><b>|</b> <b>await</b> <br/><b>|</b> <b>with</b> </dd>
 </dl>

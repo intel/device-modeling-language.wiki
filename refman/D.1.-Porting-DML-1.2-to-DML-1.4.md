@@ -39,7 +39,7 @@ bin/port-dml --src <em>file</em>.dml --dest <em>file</em>-1.4.dml --tags <em>tag
 This will create a new DML 1.4 file
 <code><em>file</em>-1.4.dml</code>. This should normally be a correct
 DML 1.4 file, but the script has a number of [known
-limitations](C.3.-Backward-incompatible-changes,-not-automatically-converted) that can cause the file to be
+limitations](D.3.-Backward-incompatible-changes,-not-automatically-converted) that can cause the file to be
 broken. In most cases, broken conversions should be detected as a
 compiler error when trying to compile the converted file.
 
@@ -69,7 +69,7 @@ print a traceback and point out a line in the tag file that it failed
 to apply; you can get further in your conversion by manually removing
 this line and re-running the script. After the script has succeeded,
 you can look up the failed tags in the [list of porting
-tags](C.2.-Language-differences-handled-by-the-port-dml-script) and apply the change manually.
+tags](D.2.-Language-differences-handled-by-the-port-dml-script) and apply the change manually.
 
 </div>
 

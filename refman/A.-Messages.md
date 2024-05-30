@@ -450,6 +450,22 @@ implemented when instantiating the template.
 </dd>
   <dt><b>
 
+No such provisional feature .... Valid values are: ... [ENOPROV]</b></dt>
+  <dd>
+
+An invalid identifier was passed in the `provisional` statement.
+</dd>
+  <dt><b>
+
+The :... syntax may not be used to override an existing parameter [EOVERRIDE]</b></dt>
+  <dd>
+
+When the `explict_param_decls` provisional feature is enabled,
+parameters declared using `:=` or `:default` syntax may not override
+other parameters.
+</dd>
+  <dt><b>
+
 The interface struct member ... is not a function pointer [EIMPLMEMBER]</b></dt>
   <dd>
 
@@ -1417,6 +1433,15 @@ overlapping registers: '...' and '...' [EREGOL]</b></dt>
   <dd>
 
 The registers are mapped to overlapping address ranges.
+</dd>
+  <dt><b>
+
+parameter '...' not previously declared. To declare and define a new parameter, use the ':...' syntax. [ENOVERRIDE]</b></dt>
+  <dd>
+
+When the `explict_param_decls` provisional feature is enabled, parameter
+declarations that do not override existing declarations must be
+declared using the `:=` or `:default` syntax.
 </dd>
   <dt><b>
 

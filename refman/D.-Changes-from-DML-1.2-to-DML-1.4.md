@@ -180,7 +180,7 @@ range syntax is now `[index < size]`.
 ```
 
 The `$` prefix on variables has been removed. See
-[Backward Incompatible changes](C.3.-Backward-incompatible-changes,-not-automatically-converted#dollar_changes) for the
+[Backward Incompatible changes](D.3.-Backward-incompatible-changes,-not-automatically-converted#dollar_changes) for the
 variable scope implications of this.
 
 ```
