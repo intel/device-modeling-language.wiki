@@ -401,7 +401,7 @@ the others. See section [x](3.-Device-Modeling-Language,-version-1.4#calling-met
 </dd>
   <dt><b>
 
-Ambiguous invocation of template-qualified method implementation call. '...' does not provide an implementation of '...', and inherits multiple unrelated implementations from its ancestor templates. [EAMBTQMIC]</b></dt>
+Ambiguous invocation of template-qualified method implementation call. '...' does not provide an implementation of '...', and inherits multiple unrelated implementations from its ancestor templates.... [EAMBTQMIC]</b></dt>
   <dd>
 
 A template-qualified method implementation call was made, when the
@@ -1190,6 +1190,22 @@ invalid template-qualified method implementation call, '...' does not instantiat
 
 A template-qualified method implementation call can only be done if
 the specified template is actually instantiated by the object.
+</dd>
+  <dt><b>
+
+invalid template-qualified method implementation call, '...' does not provide nor inherit an implementation of a method '...'... [EMEMBERTQMIC]</b></dt>
+  <dd>
+
+A template-qualified method implementation call can only be done if
+the specified template actually does provide or inherit an implementation
+of the named method for the object instantiating the template. That the
+template provides or inherits an abstract declaration of the method is not
+sufficient.
+
+Apart from more mundane causes (e.g. misspellings), this error could happen
+if all implementations that the specified template may provide/inherit end
+up not being provided to the object instantiating the template, due to
+every implementation being eliminated by an `#if` statement.
 </dd>
   <dt><b>
 
