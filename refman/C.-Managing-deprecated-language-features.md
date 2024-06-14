@@ -251,6 +251,43 @@ extern typedef struct {
 } my_interface_t;
 ```
 </dd>
+  <dt>legacy_attributes</dt>
+  <dd>
+
+This compatibility feature makes DMLC register all attributes using the
+legacy `SIM_register_typed_attribute` API function instead of the modern
+`SIM_register_attribute` family of API functions.
+
+Disabling this feature will make the dictionary attribute type ("D" in type
+strings) to become unsupported, and any usage of it rejected by Simics.
+Thus, when migrating away from this feature, any attribute of the model
+that leverages dictionary values should be changed to leverage a different
+representation. In general, any dictionary can instead be represented by a
+list of two-element lists, e.g. <code>[[<em>X</em>,<em>Y</em>]*]</code>,
+where _X_ describes the type of keys, and _Y_ describes the type of
+values.
+</dd>
+  <dt>lenient_typechecking</dt>
+  <dd>
+
+This compatibility feature makes DMLC's type checking very inexact and
+lenient in multiple respects when compared to GCC's type checking of the
+generated C.
+This discrepency mostly affects method overrides or uses of `extern`:d C
+macros, because in those scenarios DMLC can become wholly responsible for
+proper type checking.
+
+While migrating away from this feature, the most common type errors that
+its disablement introduces are due to discrepencies between pointer
+types. In particular, implicitly discarding `const`-qualification of a
+pointer's base type will never be tolerated, and `void` pointers are only
+considered equivalent with any other pointer type in the same contexts as
+C.
+
+Novel type errors from uses of `extern`:d macros can often be resolved by
+changing the signature of the `extern` declaration to more accurately
+reflect the macro's effective type.
+</dd>
   <dt>optional_version_statement</dt>
   <dd>
 
