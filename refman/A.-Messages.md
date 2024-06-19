@@ -1019,14 +1019,6 @@ The array has been declared more than once, in an incompatible way.
 </dd>
   <dt><b>
 
-incompatible extern declarations for '...': type mismatch [EEXTERNINCOMP]</b></dt>
-  <dd>
-
-Multiple `extern` declarations with mismatching types are given for the
-same identifier.
-</dd>
-  <dt><b>
-
 incompatible method definitions: ... [EMETH]</b></dt>
   <dd>
 
