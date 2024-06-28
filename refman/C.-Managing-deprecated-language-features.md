@@ -310,6 +310,19 @@ Novel type errors from uses of `extern`:d macros can often be resolved by
 changing the signature of the `extern` declaration to more accurately
 reflect the macro's effective type.
 </dd>
+  <dt>no_method_index_asserts</dt>
+  <dd>
+
+This compatibility feature makes it so that methods defined under
+object arrays don't implicitly assert that the indices used to reference
+the object array when calling the method are in bounds.
+
+Migrating away from this compatibility feature should be a priority. If
+its disablement makes the simulation crash due to an assertion failing,
+then that **definitely signifies a bug in your model; a bug that would
+very likely result in memory corruption if the assertion were not to
+be made.**
+</dd>
   <dt>optional_version_statement</dt>
   <dd>
 
