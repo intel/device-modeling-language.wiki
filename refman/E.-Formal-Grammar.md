@@ -125,10 +125,13 @@
  &lt;empty&gt; <br/><b>|</b> <i> hashelse </i> "<b>{</b>" <i> object_statements </i> "<b>}</b>" <br/><b>|</b> <i> hashelse </i> <i> object_if </i> </dd>
 <dt><i>param</i> &rarr;</dt>
 <dd>
- <b>param</b> <i> objident </i> <i> paramspec </i> <br/><b>|</b> <b>param</b> <i> objident </i> <b>auto</b> "<b>;</b>" <br/><b>|</b> <b>param</b> <i> objident </i> "<b>:</b>" <i> paramspec </i> <br/><b>|</b> <b>param</b> <i> objident </i> "<b>:</b>" <i> ctypedecl </i> <i> paramspec </i> </dd>
+ <b>param</b> <i> objident </i> <i> paramspec_maybe_empty </i> <br/><b>|</b> <b>param</b> <i> objident </i> <b>auto</b> "<b>;</b>" <br/><b>|</b> <b>param</b> <i> objident </i> "<b>:</b>" <i> paramspec </i> <br/><b>|</b> <b>param</b> <i> objident </i> "<b>:</b>" <i> ctypedecl </i> <i> paramspec_maybe_empty </i> </dd>
+<dt><i>paramspec_maybe_empty</i> &rarr;</dt>
+<dd>
+ <i> paramspec </i> <br/><b>|</b> "<b>;</b>" </dd>
 <dt><i>paramspec</i> &rarr;</dt>
 <dd>
- "<b>;</b>" <br/><b>|</b> "<b>=</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>default</b> <i> expression </i> "<b>;</b>" </dd>
+ "<b>=</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>default</b> <i> expression </i> "<b>;</b>" </dd>
 <dt><i>method_outparams</i> &rarr;</dt>
 <dd>
  &lt;empty&gt; <br/><b>|</b> "<b>-&gt;</b>" "<b>(</b>" <i> cdecl_list </i> "<b>)</b>" </dd>

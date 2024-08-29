@@ -457,15 +457,6 @@ An invalid identifier was passed in the `provisional` statement.
 </dd>
   <dt><b>
 
-The :... syntax may not be used to override an existing parameter [EOVERRIDE]</b></dt>
-  <dd>
-
-When the `explict_param_decls` provisional feature is enabled,
-parameters declared using `:=` or `:default` syntax may not override
-other parameters.
-</dd>
-  <dt><b>
-
 The interface struct member ... is not a function pointer [EIMPLMEMBER]</b></dt>
   <dd>
 
@@ -1460,12 +1451,14 @@ The registers are mapped to overlapping address ranges.
 </dd>
   <dt><b>
 
-parameter '...' not previously declared. To declare and define a new parameter, use the ':...' syntax. [ENOVERRIDE]</b></dt>
+parameter '...' not declared previously. To declare and define a new parameter, use the ':...' syntax. [ENOVERRIDE]</b></dt>
   <dd>
 
 When the `explict_param_decls` provisional feature is enabled, parameter
-declarations that do not override existing declarations must be
-declared using the `:=` or `:default` syntax.
+definitions written using `=` and `default` are only accepted if the
+parameter has already been declared.
+To declare and define a new parameter not already declared, use the `:=` or
+`:default` syntax.
 </dd>
   <dt><b>
 
@@ -1550,6 +1543,17 @@ syntax error...... [ESYNTAX]</b></dt>
   <dd>
 
 The code is malformed.
+</dd>
+  <dt><b>
+
+the parameter '...' has already been declared (':...' syntax may not be used for parameter overrides) [EOVERRIDE]</b></dt>
+  <dd>
+
+When the `explict_param_decls` provisional feature is enabled,
+any parameter declared via `:=` or `:default` may not already
+have been declared. This means `:=` or `:default` syntax can't be used
+to override existing parameter declarations (not even those lacking a
+definition of the parameter.)
 </dd>
   <dt><b>
 

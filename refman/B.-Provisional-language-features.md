@@ -25,14 +25,15 @@ Provisional features can come in two flavours:
   to play around with, but should not be used in production code without
   first communicating with the DML team.
 
-## List of unstable provisional features
+## List of stable provisional features
 <dl>
   <dt><tt>explicit_param_decls</tt></dt>
   <dd>
 
-This feature extends the DML syntax for parameter declarations to
+This feature extends the DML syntax for parameter definitions to
 distinguish between an intent to declare a new parameter, and an intent to
-override an existing parameter. This distinction allows DML to capture
+override an existing parameter (including when providing a definition
+for an abstract parameter). This distinction allows DML to capture
 misspelled parameter overrides as compile errors.
 
 The following new forms are introduced to mark the intent of
@@ -63,6 +64,6 @@ scope/rank. This marks that the parameter assignment may be either
 an override or a new parameter, and no error will be printed.
 
 Enabling the `explicit_param_decls` feature in a file only affects
-parameter declarations in that file.
+the parameter definitions specified in that file.
 </dd>
 </dl>
