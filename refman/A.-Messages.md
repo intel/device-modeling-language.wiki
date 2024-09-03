@@ -787,8 +787,8 @@ non-constant.
 continue is not possible here [ECONTU]</b></dt>
   <dd>
 
-A `continue` statement cannot be used in a `foreach`
-or `select` statement.
+A `continue` statement cannot be used in a `#foreach`
+or `#select` statement.
 </dd>
   <dt><b>
 
