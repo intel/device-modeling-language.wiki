@@ -474,6 +474,13 @@ Too many log groups were declared. A device may have a maximum of 63
 </dd>
   <dt><b>
 
+Unknown pragma: ... [EPRAGMA]</b></dt>
+  <dd>
+
+An unknown pragma was specified
+</dd>
+  <dt><b>
+
 abstract method ... overrides existing method [EAMETH]</b></dt>
   <dd>
 
@@ -1228,11 +1235,13 @@ subtemplate of the target type.
 </dd>
   <dt><b>
 
-log level must be an integer between 1 and <i>N</i> [ELLEV]</b></dt>
+log level must be ... [ELLEV]</b></dt>
   <dd>
 
-The log level given in a log statement must be an integer between 1 and 4.
-Or 1 and 5 for a subsequent log level (`then ...`).
+The log level given in a log statement must be an integer between 1 and 4,
+or 1 and 5 for a subsequent log level (`then ...`), unless the log kind is
+one of "warning", "error", or "critical", in which case it must be 1 (or 5
+for subsequent log level).
 </dd>
   <dt><b>
 

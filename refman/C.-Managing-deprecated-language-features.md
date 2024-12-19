@@ -310,6 +310,16 @@ Novel type errors from uses of `extern`:d macros can often be resolved by
 changing the signature of the `extern` declaration to more accurately
 reflect the macro's effective type.
 </dd>
+  <dt>meaningless_log_levels</dt>
+  <dd>
+
+The log level that may be specified for logs of kind "warning", "error"
+or "critical" typically must be 1, and any subsequent log level must
+typically be 5. This compatibility feature makes it so either log level may
+be any integer between 1 and 4 for these log kinds. The primary log level
+is always treated as 1, and any other value than 1 for the subsequent log
+level will be treated as 5 (that is, the log will only happen once)
+</dd>
   <dt>no_method_index_asserts</dt>
   <dd>
 
