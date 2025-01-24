@@ -232,6 +232,19 @@ reporting errors when instantiating a template within an `#if` block:
 Up to Simics 7, a bug prevented DMLC from reporting an error; this
 feature exists to preserve that behaviour.
 </dd>
+  <dt>broken_unused_types</dt>
+  <dd>
+
+This compatibility feature prevents DML from
+reporting errors on unused `extern`-declared types:
+```
+extern typedef struct {
+    undefined_type_t member;
+} never_used_t;
+```
+Up to Simics 7, a bug prevented DMLC from reporting an error; this
+feature exists to preserve that behaviour.
+</dd>
   <dt>function_in_extern_struct</dt>
   <dd>
 
