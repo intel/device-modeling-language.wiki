@@ -1355,13 +1355,6 @@ integer.
 </dd>
   <dt><b>
 
-non-constant element in list [ECLST]</b></dt>
-  <dd>
-
-Lists may only contain constants.
-</dd>
-  <dt><b>
-
 non-constant expression: ... [ENCONST]</b></dt>
   <dd>
 
