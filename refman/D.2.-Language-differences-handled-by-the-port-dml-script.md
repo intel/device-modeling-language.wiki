@@ -163,8 +163,32 @@ attempts to detect this, and add `this.` or
 
 Event objects no longer have the `timebase` parameter;
 instead you must choose a standard template to instantiate. The
-conversion script will pick `custom_time_event` or
-`custom_cycle_event`.
+conversion script will pick `custom_time_event`,
+`custom_cycle_event`, `simple_time_event`, or `simple_cycle_event`.
+</dd>
+  <dt>PEVENT_NO_ARG</dt>
+  <dd>
+
+When `PEVENT` converts an event to `simple_time_event` or
+`simple_cycle_event`, the `data` function argument to methods
+`post`, `posted`, `next` and `remove` are removed.
+</dd>
+  <dt>PEVENT_REMOVE_INFO</dt>
+  <dd>
+
+When an event is converted to a `uint64_time_event` or
+`uint64_cycle_event`, the `set_event_info` and `get_event_info` methods
+are removed.
+</dd>
+  <dt>PEVENT_UINT64_ARG</dt>
+  <dd>
+
+When one of the methods `post`, `posted`, `next` and `remove`
+is called with an integer value cast to a pointer in the `data`
+arg, that event is converted to a `uint64_time_event` or
+`uint64_cycle_event`. The converter removes the cast and
+causes the event object to be converted to a
+`uint64_time_event` instead of `uint64_custom_event`.
 </dd>
   <dt>PFIELDRANGE</dt>
   <dd>
