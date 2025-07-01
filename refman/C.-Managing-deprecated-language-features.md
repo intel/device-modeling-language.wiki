@@ -68,6 +68,32 @@ name is the tag name preceded by `_compat_`.
 
 ## List of deprecated features
 
+### Features available up to and including --simics-api=5
+These features correspond to functionality removed when compiling using
+Simics API 6 or newer. With older Simics API versions, these
+features can be disabled individually by passing <tt>--no-compat=<em>TAG</em></tt>
+to the `dmlc` compiler.
+<dl>
+  <dt>dml12_not</dt>
+  <dd>
+
+DML 1.2-specific: the operand of the `!` operator is not
+type-checked; in particular, negation expressions on the form
+`!$reg`, where `reg` is a register, are permitted
+</dd>
+  <dt>port_obj_param</dt>
+  <dd>
+
+This compatibility feature changes the value of the `obj`
+parameter in `bank` and `port` objects: Before Simics 6 there were
+no dedicated port objects, so this parameter did not exist and if
+you wrote `obj` inside a bank, this would resolve to
+`dev.obj`. This feature preserves this legacy behaviour by making
+the `obj` parameter of banks and ports resolves to `dev.obj`
+rather than the port object.
+</dd>
+</dl>
+
 ### Features available up to and including --simics-api=6
 These features correspond to functionality removed when compiling using
 Simics API 7 or newer. With older Simics API versions, these
@@ -253,6 +279,20 @@ extern typedef struct {
 Up to Simics 7, a bug prevented DMLC from reporting an error; this
 feature exists to preserve that behaviour.
 </dd>
+  <dt>experimental_vect</dt>
+  <dd>
+
+<a id="experimental_vect"/> This compat feature
+controls how DMLC reacts to uses of the `vect` syntax in files
+where the [`simics_util_vect` provisional feature](B.-Provisional-language-features#simics_util_vect)
+is not enabled.
+
+When the `experimental_vect` compatibility feature is
+enabled, such uses are permitted, and give a `WEXPERIMENTAL`
+warning in DML 1.4 (but no warning in DML 1.2). When
+`experimental_vect` is disabled, DMLC forbids the `vect`
+syntax.
+</dd>
   <dt>function_in_extern_struct</dt>
   <dd>
 
@@ -364,5 +404,12 @@ are created as proxies to the interfaces on the respective port
 objects. Such proxies are not created for all banks and ports;
 e.g., banks inside groups were not allowed in Simics 5, so such
 banks do not need proxies for backward compatibility.
+</dd>
+  <dt>warning_statement</dt>
+  <dd>
+
+This compatibility feature enables the `_warning` statement.
+This turned out to not be very useful, so in Simics API 8 and
+newer the feature is no longer allowed.
 </dd>
 </dl>

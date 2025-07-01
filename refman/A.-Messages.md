@@ -813,6 +813,14 @@ A template inherits from itself, either directly or indirectly.
 </dd>
   <dt><b>
 
+declaration of vect type without simics_util_vect provisional [EOLDVECT]</b></dt>
+  <dd>
+
+`vect` types are only permitted if the [`simics_util_vect` provisional
+feature](B.-Provisional-language-features#simics_util_vect) is enabled.
+</dd>
+  <dt><b>
+
 duplicate bank function number: <i>N</i> [EDBFUNC]</b></dt>
   <dd>
 
