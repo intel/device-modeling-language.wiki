@@ -391,6 +391,15 @@ supported.
 </dd>
   <dt><b>
 
+'_' can only be used as an assignment target (to discard some value) [EDISCARDREF]</b></dt>
+  <dd>
+
+The expression `_` resolves to the [discard
+reference](3.-Device-Modeling-Language,-version-1.4#discard-reference), and can only be used as an
+assignment target, in order to e.g. throw away return values of a function.
+</dd>
+  <dt><b>
+
 Ambiguous invocation of default implementation [EAMBDEFAULT]</b></dt>
   <dd>
 
@@ -1346,7 +1355,7 @@ that implement interfaces.
 </dd>
   <dt><b>
 
-no type for ... parameter '...' [ENARGT]</b></dt>
+no type for ... parameter ... [ENARGT]</b></dt>
   <dd>
 
 Methods that are called must have data type declarations for all
@@ -1567,7 +1576,7 @@ definition of the parameter.)
 </dd>
   <dt><b>
 
-the size of dimension <i>N</i> (with index variable '...') is never defined [EAUNKDIMSIZE]</b></dt>
+the size of dimension <i>N</i>... is never defined [EAUNKDIMSIZE]</b></dt>
   <dd>
 
 The size of an array dimension of an object array must be defined at least
@@ -1807,7 +1816,7 @@ method or function parameter differs from the function prototype.
 </dd>
   <dt><b>
 
-wrong type in ... parameter '...' when ... '...' [EARGT]</b></dt>
+wrong type in ... parameter ... when ... '...' [EARGT]</b></dt>
   <dd>
 
 The data type of the argument value given for the mentioned method
