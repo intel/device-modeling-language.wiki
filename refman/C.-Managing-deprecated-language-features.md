@@ -68,32 +68,6 @@ name is the tag name preceded by `_compat_`.
 
 ## List of deprecated features
 
-### Features available up to and including -\-simics-api=5
-These features correspond to functionality removed when compiling using
-Simics API 6 or newer. With older Simics API versions, these
-features can be disabled individually by passing <tt>-\-no-compat=<em>TAG</em></tt>
-to the `dmlc` compiler.
-<dl>
-  <dt>dml12_not</dt>
-  <dd>
-
-DML 1.2-specific: the operand of the `!` operator is not
-type-checked; in particular, negation expressions on the form
-`!$reg`, where `reg` is a register, are permitted
-</dd>
-  <dt>port_obj_param</dt>
-  <dd>
-
-This compatibility feature changes the value of the `obj`
-parameter in `bank` and `port` objects: Before Simics 6 there were
-no dedicated port objects, so this parameter did not exist and if
-you wrote `obj` inside a bank, this would resolve to
-`dev.obj`. This feature preserves this legacy behaviour by making
-the `obj` parameter of banks and ports resolves to `dev.obj`
-rather than the port object.
-</dd>
-</dl>
-
 ### Features available up to and including -\-simics-api=6
 These features correspond to functionality removed when compiling using
 Simics API 7 or newer. With older Simics API versions, these
