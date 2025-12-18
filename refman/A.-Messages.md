@@ -147,6 +147,8 @@ the method `set` in a field has no effect unless the
 log statement with likely misspecified log level(s) and log groups: ... [WLOGMIXUP]</b></dt>
   <dd>
 
+<a id="WLOGMIXUP"/>
+
 A specified log level of a `log` looks as though you meant to specify the
 log groups instead, and/or vice versa. For example:
 ```
@@ -171,7 +173,7 @@ log info, 2 then 3: ...;
 ```
 
 This warning is only enabled by default with Simics API version 7 or above
-(due to the compatibility feature `suppress_WLOGMIXUP`.)
+(due to the breaking change `enable_WLOGMIXUP`.)
 </dd>
   <dt><b>
 

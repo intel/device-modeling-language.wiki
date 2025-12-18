@@ -121,7 +121,7 @@ Enabling the `simics_util_vect` feature in a file only affects
 the `vect` declarations in that file.
 
 When the `simics_util_vect` feature is disabled, usage of `vect` is an
-error unless the [`experimental_vect` compatibility
-feature](C.-Managing-deprecated-language-features#experimental_vect) is enabled.
+error if the [`vect_needs_provisional`
+breaking change](C.-Managing-deprecated-language-features#vect_needs_provisional) is enabled.
 </dd>
 </dl>
