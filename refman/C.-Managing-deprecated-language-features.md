@@ -84,35 +84,6 @@ Each breaking change is also implicitly enabled when compiling with a Simics
 API version above a certain threshold. The breaking changes under the section for API
 _n_ are useful when migrating to API _n+1_.
 
-### Changes for migrating from -\-simics-api=5
-These changes are enabled automatically when compiling using
-Simics API 6 or newer. With older Simics API versions, the
-changes can be enabled individually by passing
-<code>-\-breaking-change=<em>TAG</em></code>
-to the `dmlc` compiler.
-<dl>
-  <dt>dml12-not-typecheck</dt>
-  <dd>
-
-The operand of the `!` operator in DML 1.2 was not
-type-checked, allowing expressions like `!$reg` where `reg` is a register.
-In DML 1.4, the operand of `!` is type-checked, and such
-expressions are rejected. When this change is enabled, the DML 1.4 behaviour
-applies also in DML 1.2.
-</dd>
-  <dt>port-obj-param</dt>
-  <dd>
-
-Up to Simics 5, there were no dedicated port objects and no `obj`
-parameter in banks or ports, so the expression `obj` inside a `bank`
-resolved to `dev.obj`; to preserve this behaviour the `obj` parameter
-in banks and ports initially resolved to `dev.obj`.  When this change is
-enabled, the `obj` parameter of banks and ports instead resolves to the
-configuration object of the port object itself. Code that relied on the
-old behavior must be updated accordingly.
-</dd>
-</dl>
-
 ### Changes for migrating from -\-simics-api=6
 These changes are enabled automatically when compiling using
 Simics API 7 or newer. With older Simics API versions, the
