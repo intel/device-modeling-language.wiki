@@ -492,13 +492,6 @@ An unknown pragma was specified
 </dd>
   <dt><b>
 
-abstract method ... overrides existing method [EAMETH]</b></dt>
-  <dd>
-
-An abstract method cannot override another method.
-</dd>
-  <dt><b>
-
 an anonymous ... cannot implement interfaces [EANONPORT]</b></dt>
   <dd>
 
@@ -829,6 +822,13 @@ declaration of vect type without simics_util_vect provisional [EOLDVECT]</b></dt
 
 `vect` types are only permitted if the [`simics_util_vect` provisional
 feature](B.-Provisional-language-features#simics_util_vect) is enabled.
+</dd>
+  <dt><b>
+
+declared method ... is never implemented [EABSMETH]</b></dt>
+  <dd>
+
+An (abstractly) declared method never has any definition made for it.
 </dd>
   <dt><b>
 
@@ -1280,6 +1280,18 @@ all `case` labels
 </dd>
   <dt><b>
 
+method '...' not declared previously. To declare and define a new method, use the ':...{...}' syntax. [ENOVERRIDEMETH]</b></dt>
+  <dd>
+
+When the `explict_method_decls` provisional feature is enabled, method
+definitions written using `{ ... }` and `default { ... }` are only accepted
+if the method has already been declared.
+
+To declare and define a new method not already declared, use the `:{ ... }`
+or `:default { ... }` syntax.
+</dd>
+  <dt><b>
+
 method return type declarations may not be named: ... [ERETARGNAME]</b></dt>
   <dd>
 
@@ -1472,7 +1484,7 @@ The registers are mapped to overlapping address ranges.
 </dd>
   <dt><b>
 
-parameter '...' not declared previously. To declare and define a new parameter, use the ':...' syntax. [ENOVERRIDE]</b></dt>
+parameter '...' not declared previously. To declare and define a new parameter, use the ':...' syntax. [ENOVERRIDEPARAM]</b></dt>
   <dd>
 
 When the `explict_param_decls` provisional feature is enabled, parameter
@@ -1528,6 +1540,13 @@ is not allowed, as they can be modified due to checkpoint restoration.
 </dd>
   <dt><b>
 
+shared abstract method ... overrides existing method [EAMETH]</b></dt>
+  <dd>
+
+A shared abstract method cannot override another method.
+</dd>
+  <dt><b>
+
 shift with negative shift count: '... [ESHNEG]</b></dt>
   <dd>
 
@@ -1567,7 +1586,18 @@ The code is malformed.
 </dd>
   <dt><b>
 
-the parameter '...' has already been declared (':...' syntax may not be used for parameter overrides) [EOVERRIDE]</b></dt>
+the method '...' has already been declared (':...{ ... }' syntax may not be used for method overrides) [EOVERRIDEMETH]</b></dt>
+  <dd>
+
+When the `explict_method_decls` provisional feature is enabled,
+any method declared via `:{ ... }` or `:default { ... }` may not already
+have been declared. This means `:{ ... }` or `:default { ... }` syntax
+can't be used to override existing parameter declarations (not even those
+lacking a definition of the parameter.)
+</dd>
+  <dt><b>
+
+the parameter '...' has already been declared (':...' syntax may not be used for parameter overrides) [EOVERRIDEPARAM]</b></dt>
   <dd>
 
 When the `explict_param_decls` provisional feature is enabled,

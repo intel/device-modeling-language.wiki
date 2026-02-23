@@ -66,9 +66,12 @@
 <dt><i>maybe_default</i> &rarr;</dt>
 <dd>
  <b>default</b> <br/><b>|</b> &lt;empty&gt; </dd>
+<dt><i>maybe_colon</i> &rarr;</dt>
+<dd>
+ "<b>:</b>" <br/><b>|</b> &lt;empty&gt; </dd>
 <dt><i>method</i> &rarr;</dt>
 <dd>
- <i> method_qualifiers </i> <b>method</b> <i> objident </i> <i> method_params_typed </i> <i> maybe_default </i> <i> compound_statement </i> <br/><b>|</b> <b>inline</b> <b>method</b> <i> objident </i> <i> method_params_maybe_untyped </i> <i> maybe_default </i> <i> compound_statement </i> </dd>
+ <i> method_qualifiers </i> <b>method</b> <i> objident </i> <i> method_params_typed </i> <i> maybe_colon </i> <i> maybe_default </i> <i> compound_statement </i> <br/><b>|</b> <i> method_qualifiers </i> <b>method</b> <i> objident </i> <i> method_params_typed </i> "<b>;</b>" <br/><b>|</b> <b>inline</b> <b>method</b> <i> objident </i> <i> method_params_maybe_untyped </i> <i> maybe_colon </i> <i> maybe_default </i> <i> compound_statement </i> </dd>
 <dt><i>arraydef</i> &rarr;</dt>
 <dd>
  <i> ident_or_discard </i> "<b>&lt;</b>" <i> expression </i> <br/><b>|</b> <i> ident_or_discard </i> "<b>&lt;</b>" <i>"..."</i> </dd>
@@ -83,7 +86,7 @@
  &lt;empty&gt; <br/><b>|</b> <b>independent</b> <br/><b>|</b> <b>independent</b> <b>startup</b> <br/><b>|</b> <b>independent</b> <b>startup</b> <b>memoized</b> </dd>
 <dt><i>shared_method</i> &rarr;</dt>
 <dd>
- <i> ident </i> <i> method_params_typed </i> "<b>;</b>" <br/><b>|</b> <i> ident </i> <i> method_params_typed </i> <b>default</b> <i> compound_statement </i> <br/><b>|</b> <i> ident </i> <i> method_params_typed </i> <i> compound_statement </i> </dd>
+ <i> ident </i> <i> method_params_typed </i> "<b>;</b>" <br/><b>|</b> <i> ident </i> <i> method_params_typed </i> <i> maybe_colon </i> <b>default</b> <i> compound_statement </i> <br/><b>|</b> <i> ident </i> <i> method_params_typed </i> <i> maybe_colon </i> <i> compound_statement </i> </dd>
 <dt><i>toplevel</i> &rarr;</dt>
 <dd>
  <b>template</b> <i> objident </i> <i> maybe_istemplate </i> "<b>{</b>" <i> template_stmts </i> "<b>}</b>" <br/><b>|</b> <b>header</b> "<b>%{ ... %}</b>" <br/><b>|</b> <b>footer</b> "<b>%{ ... %}</b>" <br/><b>|</b> <b>_header</b> "<b>%{ ... %}</b>" <br/><b>|</b> <b>loggroup</b> <i> ident </i> "<b>;</b>" <br/><b>|</b> <b>constant</b> <i> ident </i> "<b>=</b>" <i> expression </i> "<b>;</b>" <br/><b>|</b> <b>extern</b> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <b>typedef</b> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <b>extern</b> <b>typedef</b> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <b>import</b> <i> utf8_sconst </i> "<b>;</b>" </dd>
