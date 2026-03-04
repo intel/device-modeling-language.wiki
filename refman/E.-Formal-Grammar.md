@@ -35,17 +35,17 @@
  &lt;empty&gt; <br/><b>|</b> <i> array_list </i> "<b>[</b>" <i> arraydef </i> "<b>]</b>" </dd>
 <dt><i>object</i> &rarr;</dt>
 <dd>
- <b>register</b> <i> objident </i> <i> array_list </i> <i> sizespec </i> <i> offsetspec </i> <i> maybe_istemplate </i> <i> object_spec </i> </dd>
+ <i> maybe_extension </i> <b>register</b> <i> objident </i> <i> array_list </i> <i> sizespec </i> <i> offsetspec </i> <i> maybe_istemplate </i> <i> object_spec </i> </dd>
 <dt><i>bitrangespec</i> &rarr;</dt>
 <dd>
  "<b>@</b>" <i> bitrange </i> <br/><b>|</b> &lt;empty&gt; </dd>
 <dt><i>object</i> &rarr;</dt>
 <dd>
- <b>field</b> <i> objident </i> <i> array_list </i> <i> bitrangespec </i> <i> maybe_istemplate </i> <i> object_spec </i> </dd>
+ <i> maybe_extension </i> <b>field</b> <i> objident </i> <i> array_list </i> <i> bitrangespec </i> <i> maybe_istemplate </i> <i> object_spec </i> </dd>
 <dt><i>bitrange</i> &rarr;</dt>
 <dd>
  "<b>[</b>" <i> expression </i> "<b>]</b>" <br/><b>|</b> "<b>[</b>" <i> expression </i> "<b>:</b>" <i> expression </i> "<b>]</b>" </dd>
-<dt><i>data</i> &rarr;</dt>
+<dt><i>session</i> &rarr;</dt>
 <dd>
  <b>session</b> </dd>
 <dt><i>object</i> &rarr;</dt>
@@ -53,7 +53,7 @@
  <i> session_decl </i> </dd>
 <dt><i>session_decl</i> &rarr;</dt>
 <dd>
- <i> data </i> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <i> data </i> <i> named_cdecl </i> "<b>=</b>" <i> initializer </i> "<b>;</b>" <br/><b>|</b> <i> data </i> "<b>(</b>" <i> cdecl_maybe_discarded_list_nonempty </i> "<b>)</b>" "<b>;</b>" <br/><b>|</b> <i> data </i> "<b>(</b>" <i> cdecl_maybe_discarded_list_nonempty </i> "<b>)</b>" "<b>=</b>" <i> initializer </i> "<b>;</b>" </dd>
+ <i> session </i> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <i> session </i> <i> named_cdecl </i> "<b>=</b>" <i> initializer </i> "<b>;</b>" <br/><b>|</b> <i> session </i> "<b>(</b>" <i> cdecl_maybe_discarded_list_nonempty </i> "<b>)</b>" "<b>;</b>" <br/><b>|</b> <i> session </i> "<b>(</b>" <i> cdecl_maybe_discarded_list_nonempty </i> "<b>)</b>" "<b>=</b>" <i> initializer </i> "<b>;</b>" </dd>
 <dt><i>object</i> &rarr;</dt>
 <dd>
  <i> saved_decl </i> </dd>
@@ -62,7 +62,7 @@
  <b>saved</b> <i> named_cdecl </i> "<b>;</b>" <br/><b>|</b> <b>saved</b> <i> named_cdecl </i> "<b>=</b>" <i> initializer </i> "<b>;</b>" <br/><b>|</b> <b>saved</b> "<b>(</b>" <i> cdecl_maybe_discarded_list_nonempty </i> "<b>)</b>" "<b>;</b>" <br/><b>|</b> <b>saved</b> "<b>(</b>" <i> cdecl_maybe_discarded_list_nonempty </i> "<b>)</b>" "<b>=</b>" <i> initializer </i> "<b>;</b>" </dd>
 <dt><i>object</i> &rarr;</dt>
 <dd>
- <b>connect</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>interface</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>attribute</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>bank</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>event</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>group</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>port</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>implement</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <b>subdevice</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> </dd>
+ <i> maybe_extension </i> <b>connect</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <i> maybe_extension </i> <b>interface</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <i> maybe_extension </i> <b>attribute</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <i> maybe_extension </i> <b>bank</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <i> maybe_extension </i> <b>event</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <i> maybe_extension </i> <b>group</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <i> maybe_extension </i> <b>port</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <i> maybe_extension </i> <b>implement</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> <br/><b>|</b> <i> maybe_extension </i> <b>subdevice</b> <i> objident </i> <i> array_list </i> <i> maybe_istemplate </i> <i> object_spec </i> </dd>
 <dt><i>maybe_default</i> &rarr;</dt>
 <dd>
  <b>default</b> <br/><b>|</b> &lt;empty&gt; </dd>
@@ -93,6 +93,9 @@
 <dt><i>object_desc</i> &rarr;</dt>
 <dd>
  <i> composed_string_literal </i> <br/><b>|</b> &lt;empty&gt; </dd>
+<dt><i>maybe_extension</i> &rarr;</dt>
+<dd>
+ <b>in</b> <br/><b>|</b> &lt;empty&gt; </dd>
 <dt><i>object_spec</i> &rarr;</dt>
 <dd>
  <i> object_desc </i> "<b>;</b>" <br/><b>|</b> <i> object_desc </i> "<b>{</b>" <i> object_statements </i> "<b>}</b>" </dd>
