@@ -740,14 +740,6 @@ neither directly nor indirectly.
 </dd>
   <dt><b>
 
-conditional 'in each' is not allowed [ECONDINEACH]</b></dt>
-  <dd>
-
-It is not permitted to have an `in each` statement directly
-inside an `if` conditional.
-</dd>
-  <dt><b>
-
 conditional parameters are not allowed [ECONDP]</b></dt>
   <dd>
 
@@ -1451,6 +1443,31 @@ nothing to continue [ECONT]</b></dt>
   <dd>
 
 A `continue` statement can only be used inside a loop construct.
+</dd>
+  <dt><b>
+
+object '...' already declared. To extend upon the definition of an object, use 'in ...' [EMULTIOBJDECL]</b></dt>
+  <dd>
+
+When the [`explicit_object_extensions` provisional
+feature](B.-Provisional-language-features#explicit_object_extensions) is enabled,
+any object declaration not made using `in` syntax is considered a
+declaration of a novel object &mdash; because of that, DMLC will reject
+it if there already is another non-`in` declaration across files enabling
+`explicit_object_extensions`.
+</dd>
+  <dt><b>
+
+object '...' not declared elsewhere. To declare and define a new object, omit 'in'. [EEXTENSION]</b></dt>
+  <dd>
+
+When the [`explicit_object_extensions` provisional
+feature](B.-Provisional-language-features#explicit_object_extensions) is enabled,
+any object definition made via `in` syntax is considered an extension such
+that there must be some other non-extension declaration of the object, or
+DMLC will reject the extension.
+To declare and define a new object not already declared, omit the `in`
+syntax.
 </dd>
   <dt><b>
 
