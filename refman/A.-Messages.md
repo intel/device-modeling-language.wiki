@@ -361,6 +361,23 @@ are accessible from a shared method.
 </dd>
   <dt><b>
 
+'...' declaration not allowed immediately inside `#if` [EBADCONDSTMT]</b></dt>
+  <dd>
+
+`#if` statements in object scope are only allowed to contain
+certain kinds of declarations: objects, `method`, `session`,
+`saved`, `#if`, `in each`, `hook`, or `error`. This means in particular
+that `param` and `is` statements are not permitted inside an `#if` block.
+
+This restriction does *not* apply recursively: object or `in each` blocks
+inside an `#if` are allowed to contain `param` and `is` statements.
+
+Another special exception is that a `#if` on top scope may contain any
+kind of statement as long as the `#if` condition doesn't reference
+any identifiers other than `dml_1_2`, `true`, and `false`.
+</dd>
+  <dt><b>
+
 '...' has no member named '...' [EMEMBER]</b></dt>
   <dd>
 
@@ -737,22 +754,6 @@ circular dependency in parameter value [ERECPARAM]</b></dt>
 
 The value of a parameter may not reference the parameter itself,
 neither directly nor indirectly.
-</dd>
-  <dt><b>
-
-conditional parameters are not allowed [ECONDP]</b></dt>
-  <dd>
-
-It is not permitted to declare a parameter directly inside an
-`if` conditional.
-</dd>
-  <dt><b>
-
-conditional templates are not allowed [ECONDT]</b></dt>
-  <dd>
-
-It is not permitted to use a template directly inside an
-`if` conditional.
 </dd>
   <dt><b>
 
