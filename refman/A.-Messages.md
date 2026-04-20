@@ -257,6 +257,34 @@ expression. Use the 'sizeoftype' operator for types.
 </dd>
   <dt><b>
 
+suspect standalone 'is': formatting suggests it was meant to affect the ... declared just before it rather than the enclosing object/template. Perhaps you have a stray ';' before the 'is'? [WSTRAYIS]</b></dt>
+  <dd>
+
+A standalone `is` statement was found that looks like it was instead
+intended to affect a preceding object declaration rather than the enclosing
+object/template in which the `is` statement and (sub)object declaration are
+made.
+
+This typically happens due to a stray semicolon before the `is`, e.g.:
+```
+field f @ [31:0]; is read_only;
+```
+or
+```
+field f @ [31:0];
+    is read_only;
+```
+
+If done unintentionally, address this warning by making the `is` part of
+the declared object. If there is indeed a stray semicolon this can
+typically be accomplished simply by removing it.
+
+If the standalone `is` statement is intentional, silence this warning
+by making sure the `is` statement is on a new line separate from the object
+declaration, and is not indented any deeper than the object declaration is.
+</dd>
+  <dt><b>
+
 the time value of type '...' is implicitly converted to the type '...' expected by the specified time unit '...'. [WTTYPEC]</b></dt>
   <dd>
 
@@ -768,8 +796,10 @@ of them must be defined in a template.
 conflicting definitions of ... when instantiating ... and ... [EAMBINH]</b></dt>
   <dd>
 
+<a id="EAMBINH"/>
 If a method or parameter has multiple definitions, then there must
 be a unique definition that overrides all other definitions.
+See [Resolution of overrides](3.-Device-Modeling-Language,-version-1.4#resolution-of-overrides).
 </dd>
   <dt><b>
 
