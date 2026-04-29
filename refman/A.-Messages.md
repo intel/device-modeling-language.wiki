@@ -13,13 +13,6 @@ are shown within brackets, e.g., `[WNDOC]`.
 <dl>
   <dt><b>
 
-... [WSYSTEMC]</b></dt>
-  <dd>
-
-SystemC specific warnings
-</dd>
-  <dt><b>
-
 ... [WWRNSTMT]</b></dt>
   <dd>
 
