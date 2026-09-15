@@ -233,19 +233,10 @@
  &lt;empty&gt; </dd>
 <dt><i>ctypedecl</i> &rarr;</dt>
 <dd>
- <i> const_opt </i> <i> basetype </i> <i> ctypedecl_ptr </i> </dd>
-<dt><i>ctypedecl_ptr</i> &rarr;</dt>
-<dd>
- <i> stars </i> <i> ctypedecl_array </i> </dd>
+ <i> const_opt </i> <i> basetype </i> <i> stars </i> </dd>
 <dt><i>stars</i> &rarr;</dt>
 <dd>
  &lt;empty&gt; <br/><b>|</b> <code>*</code> <code>const</code> <i> stars </i> <br/><b>|</b> <code>*</code> <i> stars </i> </dd>
-<dt><i>ctypedecl_array</i> &rarr;</dt>
-<dd>
- <i> ctypedecl_simple </i> </dd>
-<dt><i>ctypedecl_simple</i> &rarr;</dt>
-<dd>
- <code>(</code> <i> ctypedecl_ptr </i> <code>)</code> <br/><b>|</b> &lt;empty&gt; </dd>
 <dt><i>const_opt</i> &rarr;</dt>
 <dd>
  <code>const</code> <br/><b>|</b> &lt;empty&gt; </dd>
